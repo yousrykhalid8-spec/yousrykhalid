@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اللورد ☝ | Yousrykhalid</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 for crisp social & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary-color: #10b981;
+      --secondary-color: #6366f1;
+      --bg-color: #060908;
+      --card-color: rgba(13, 19, 17, 0.86);
+      --header-bg: rgba(10, 15, 13, 0.85);
+      --text-color: #f8fafc;
+      --muted-text: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --grid-line: rgba(16, 185, 129, 0.055);
+      --curtain-bg-1: #040706;
+      --curtain-bg-2: #0a1410;
+      --img-width: 145px;
+      --img-height: 145px;
+      --img-radius: 50%;
+      --img-scale: 1;
+      --img-pos-x: 50%;
+      --img-pos-y: 50%;
+    }
+
+    html[data-theme="light"] {
+      --bg-color: #f8fafc;
+      --card-color: rgba(255, 255, 255, 0.92);
+      --header-bg: rgba(255, 255, 255, 0.9);
+      --text-color: #0f172a;
+      --muted-text: #475569;
+      --border-color: rgba(15, 23, 42, 0.09);
+      --grid-line: rgba(16, 185, 129, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .font-en {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .font-quran {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Ambient Graphic Background Mesh with Subtle Engineering Grid */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb-1 {
+      position: absolute;
+      top: -10%;
+      right: -10%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+      opacity: 0.14;
+      filter: blur(65px);
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-2 {
+      position: absolute;
+      bottom: -15%;
+      left: -10%;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--secondary-color) 0%, transparent 70%);
+      opacity: 0.12;
+      filter: blur(75px);
+      animation: floatOrb 15s ease-in-out infinite alternate-reverse;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-25px, 30px) scale(1.08); }
+    }
+
+    /* ==================== LUXURY CINEMATIC CURTAIN ==================== */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      pointer-events: all;
+      overflow: hidden;
+    }
+
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.92);
+    }
+
+    .curtain-left {
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 14px,
+          rgba(0, 0, 0, 0.45) 14px,
+          rgba(0, 0, 0, 0.45) 32px,
+          rgba(16, 185, 129, 0.03) 32px,
+          rgba(16, 185, 129, 0.03) 44px
+        ),
+        linear-gradient(135deg, var(--curtain-bg-2) 0%, var(--curtain-bg-1) 100%);
+    }
+
+    .curtain-right {
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.03) 0px,
+          rgba(16, 185, 129, 0.03) 12px,
+          rgba(0, 0, 0, 0.45) 12px,
+          rgba(0, 0, 0, 0.45) 30px,
+          rgba(255, 255, 255, 0.02) 30px,
+          rgba(255, 255, 255, 0.02) 44px
+        ),
+        linear-gradient(225deg, var(--curtain-bg-2) 0%, var(--curtain-bg-1) 100%);
+    }
+
+    /* Glowing Emerald & Violet Seam on Curtain Split */
+    .curtain-left::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--primary-color), var(--secondary-color), transparent);
+      box-shadow: 0 0 18px var(--primary-color);
+      opacity: 0.9;
+    }
+
+    .curtain-right::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--primary-color), var(--secondary-color), transparent);
+      box-shadow: 0 0 18px var(--primary-color);
+      opacity: 0.9;
+    }
+
+    #intro-curtain.open .curtain-left {
+      transform: translateX(103%);
+    }
+
+    #intro-curtain.open .curtain-right {
+      transform: translateX(-103%);
+    }
+
+    .curtain-center-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      width: 90%;
+      max-width: 400px;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      background: rgba(6, 9, 8, 0.65);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 35px -10px var(--primary-color);
+    }
+
+    #intro-curtain.open .curtain-center-badge {
+      opacity: 0;
+      transform: translate(-50%, -54%) scale(0.92);
+    }
+
+    .curtain-crown-ring {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(99, 102, 241, 0.2));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--primary-color);
+      font-size: 1.4rem;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Typewriter Effect for Yousrykhalid */
+    .hero-en-gradient {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #34d399 45%, var(--secondary-color) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      min-height: 1.25em;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.95em;
+      background-color: var(--primary-color);
+      margin-left: 4px;
+      vertical-align: middle;
+      border-radius: 2px;
+      animation: blinkCursor 0.75s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Top Floating Glass Navbar (Inspired by we4code header) */
+    .top-glass-bar {
+      background-color: var(--header-bg);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-glass-bar::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--primary-color), #34d399, var(--secondary-color));
+    }
+
+    .theme-toggle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--border-color);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--primary-color);
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    /* Profile Avatar Frame & Advanced Custom Controls */
+    .avatar-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: var(--img-radius);
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.45), 0 0 28px -6px var(--primary-color);
+      transition: all 0.35s ease;
+    }
+
+    .avatar-container {
+      width: var(--img-width);
+      height: var(--img-height);
+      border-radius: var(--img-radius);
+      overflow: hidden;
+      background-color: var(--bg-color);
+      position: relative;
+      transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--img-pos-x) var(--img-pos-y);
+      transform: scale(var(--img-scale));
+      transition: transform 0.2s ease, object-position 0.2s ease;
+      display: block;
+    }
+
+    /* Deceased photo avatar */
+    .deceased-avatar { overflow: hidden; }
+    .deceased-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ---------- لمسة أخيرة: مسافات وحواف أنضف ---------- */
+    .social-card { border-radius: 18px; }
+    #links-container > a { min-height: 66px; }
+    #links-container > a:hover { border-color: rgba(255, 255, 255, 0.16); }
+    .memorial-cta { border-radius: 18px; }
+    #view-memorial .social-card { border-radius: 18px; }
+    .avatar-wrapper { padding: 3px; }
+
+    /* ---------- خطوط متحركة رفيعة على كروت اللينكات ---------- */
+    @keyframes beamSlide {
+      0%   { transform: translateX(-110%); }
+      100% { transform: translateX(340%); }
+    }
+    .link-card { position: relative; }
+    .link-card .beam {
+      position: absolute;
+      left: 0;
+      width: 40%;
+      height: 2px;
+      border-radius: 999px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--beam-color, #10b981) 42%, var(--beam-color, #10b981) 58%, transparent);
+      opacity: 0.92;
+      will-change: transform;
+      animation: beamSlide var(--beam-dur, 4.4s) linear infinite;
+    }
+    .link-card .beam-top { top: 0; }
+    .link-card .beam-bottom {
+      bottom: 0;
+      opacity: 0.42;
+      animation-duration: calc(var(--beam-dur, 4.4s) * 1.35);
+      animation-direction: reverse;
+    }
+    .link-card.beam-rev .beam-top { animation-direction: reverse; }
+    .link-card.beam-rev .beam-bottom { animation-direction: normal; }
+
+    /* لمعة خفيفة أعلى الكروت */
+    .social-card {
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 42%);
+    }
+
+    /* ---------- عدّاد تسبيح لكل متوفي ---------- */
+    .dc-card {
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .dc-foot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .dc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary-color), #059669);
+      box-shadow: 0 6px 14px -8px var(--primary-color);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dc-btn:active { transform: scale(0.94); }
+    .dc-btn i { font-size: 12px; }
+    .dc-track {
+      position: relative;
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .dc-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary-color), #34d399);
+      transition: width 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .dc-count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      min-width: 30px;
+      text-align: center;
+      direction: ltr;
+      color: var(--primary-color);
+    }
+
+    /* ---------- زرار مشاركة الصفحة ---------- */
+    .share-pill {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--primary-color);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .share-pill:hover { background: rgba(16, 185, 129, 0.16); border-color: var(--primary-color); }
+    .share-pill:active { transform: scale(0.96); }
+
+    /* ---------- توهج أخضر بيتنفس بهدوء ---------- */
+    .ambient-breathe {
+      position: absolute;
+      inset: -25%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.16), transparent 62%);
+      opacity: 0.22;
+      animation: breatheGlow 11s ease-in-out infinite;
+      will-change: opacity, transform;
+    }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50%      { opacity: 0.34; transform: scale(1.06); }
+    }
+
+    /* ---------- ترقية الشكل: مسافات وأحجام ولمعة ---------- */
+    #links-container > a {
+      padding: 15px 16px;
+      border-radius: 18px;
+      transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    #links-container > a > div:first-child { gap: 14px; }
+    #links-container > a > div:first-child > div:first-child {
+      width: 46px;
+      height: 46px;
+      font-size: 19px;
+      line-height: 1;
+      border-radius: 14px;
+    }
+    #links-container > a .font-extrabold { font-size: 15px; }
+    #links-container > a .font-en { font-size: 11.5px; }
+    #links-container > a > div:last-child { width: 30px; height: 30px; }
+    .dc-card { padding: 16px; }
+    .dc-dove { font-size: 13px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-card .beam { animation: none; opacity: 0; }
+      .ambient-breathe { animation: none; }
+    }
+
+    /* ---------- كارت الـQR ---------- */
+    .qr-card { padding: 18px 16px; }
+    .qr-box {
+      width: 188px;
+      height: 188px;
+      margin: 0 auto;
+      padding: 8px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 10px;
+      image-rendering: pixelated;
+    }
+    .qr-empty { font-size: 11px; line-height: 1.8; }
+
+    /* Social Link Cards */
+    .social-card {
+      background-color: var(--card-color);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px -6px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(16, 185, 129, 0.08), transparent);
+      transform: translateX(100%);
+      transition: transform 0.6s ease;
+    }
+
+    .social-card:hover::before {
+      transform: translateX(-100%);
+    }
+
+    .social-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      border-color: var(--primary-color);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.25), 0 0 16px -6px var(--primary-color);
+    }
+
+    .social-card:active {
+      transform: scale(0.98);
+    }
+
+    /* Memorial / Sadaqah Button */
+    .memorial-cta {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(99, 102, 241, 0.08));
+      border: 1px solid var(--primary-color);
+      box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.2);
+      transition: all 0.35s ease;
+    }
+
+    .memorial-cta:hover {
+      background: linear-gradient(135deg, var(--primary-color), #059669);
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px -6px var(--primary-color);
+    }
+
+    .memorial-cta:hover .cta-sub {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* Page Transitions */
+    .view-section {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .view-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Custom Scrollbar for Admin Drawer */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.15);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 999px;
+    }
+
+    input[type="range"] {
+      accent-color: var(--primary-color);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient Graphic Background -->
+  <div class="ambient-bg">
+    <div class="ambient-orb-1"></div>
+    <div class="ambient-orb-2"></div>
+    <div class="ambient-breathe"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Luxury Split Curtain (Opens on load & between Main <-> Memorial pages) -->
+  <div id="intro-curtain" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-center-badge">
+      <div class="curtain-crown-ring">
+        <i id="curtain-icon" class="fa-solid fa-crown"></i>
+      </div>
+      <p id="curtain-en-name" class="font-en text-2xl sm:text-3xl font-extrabold tracking-wider mb-1.5" style="color: var(--primary-color);">Yousrykhalid</p>
+      <h1 id="curtain-ar-name" class="text-2xl sm:text-3xl font-black text-white tracking-tight">اللورد ☝</h1>
+      <div class="mt-5 flex justify-center">
+        <div class="w-32 h-1 rounded-full bg-white/10 overflow-hidden">
+          <div class="h-full rounded-full" style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); width: 100%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+    <div class="px-5 py-3 rounded-2xl shadow-2xl border border-white/15 backdrop-blur-xl bg-slate-900/95 text-white text-sm font-bold flex items-center gap-3">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+      <span id="toast-message">تم الحفظ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- Admin Floating Indicator Bar (Strictly hidden unless #admin or #أدمن is in URL) -->
+  <div id="admin-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-50">
+    <button onclick="openAdminDrawer()" class="w-full sm:w-auto flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl font-bold text-white shadow-2xl transition-transform hover:scale-105 active:scale-95 cursor-pointer" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+      <i class="fa-solid fa-sliders text-lg"></i>
+      <span>لوحة تحكم الأدمن (تعديل ونشر)</span>
+    </button>
+  </div>
+
+  <!-- MAIN WRAPPER -->
+  <main class="relative z-10 max-w-lg mx-auto px-4 pt-5 pb-12 sm:pt-8 flex flex-col min-h-screen justify-between">
+
+    <div>
+      <!-- TOP HEADER BAR (Inspired by we4code header: Theme Toggle on left, Signature in center, Crown badge on right) -->
+      <header class="top-glass-bar rounded-2xl px-4 py-2.5 mb-7 flex items-center justify-between">
+        <!-- Crown / Official Badge -->
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(16, 185, 129, 0.1); color: var(--primary-color); border: 1px solid var(--border-color);">
+          <i class="fa-solid fa-crown text-sm"></i>
+        </div>
+
+        <!-- Center Brand Signature -->
+        <div class="text-center">
+          <span id="brand-name" class="font-en font-extrabold text-base sm:text-lg tracking-wide" style="color: var(--primary-color);">Yousrykhalid</span>
+        </div>
+
+        <!-- Dark / Light Mode Toggle Button (Replaces the old magic wand/pen button for all visitors) -->
+        <button id="theme-toggle-btn" onclick="toggleVisitorTheme()" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري" class="theme-toggle-btn">
+          <i id="theme-toggle-icon" class="fa-regular fa-moon text-base"></i>
+        </button>
+      </header>
+
+      <!-- ==================== VIEW 1: MAIN PROFILE & LINKS ==================== -->
+      <section id="view-main" class="view-section w-full">
+        
+        <!-- Profile Hero Card -->
+        <div class="text-center mb-8">
+          <div class="avatar-wrapper mb-5">
+            <div class="avatar-container">
+              <img id="profile-avatar" src="" alt="Yousrykhalid - اللورد ☝" class="avatar-img" onerror="this.src='https://placehold.co/400x400/0d1311/10b981?text=Yousrykhalid'" />
+            </div>
+          </div>
+
+          <!-- English Name ON TOP with Continuous Typewriter Animation -->
+          <div class="mb-1.5 flex items-center justify-center" dir="ltr">
+            <h1 class="font-en text-3xl sm:text-4xl md:text-[42px] font-black tracking-tight leading-tight">
+              <span id="typewriter-en-name" class="hero-en-gradient">Yousrykhalid</span><span class="typewriter-cursor"></span>
+            </h1>
+          </div>
+
+          <!-- Arabic Title BELOW English Name -->
+          <h2 id="profile-ar-name" class="text-xl sm:text-2xl font-black tracking-tight mb-3 opacity-95">اللورد ☝</h2>
+
+          <p id="profile-bio" class="text-sm sm:text-base max-w-md mx-auto leading-relaxed" style="color: var(--muted-text);">
+            أهلاً بك في صفحتي الرسمية • تواصل معي عبر جميع منصاتي الاجتماعية
+          </p>
+        </div>
+
+        <!-- Social Media Links List -->
+        <div id="links-container" class="space-y-3.5 mb-7">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Last Item: Sadaqah & Prayer for Deceased Button (Triggers Curtain Transition) -->
+        <div class="mt-6 pt-5" style="border-top: 1px solid var(--border-color);">
+          <button onclick="navigateWithCurtain('memorial')" class="memorial-cta w-full p-4 rounded-2xl flex items-center justify-between text-right group cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 transition-transform group-hover:scale-110" style="background-color: rgba(16, 185, 129, 0.16); color: var(--primary-color);">
+                <i class="fa-solid fa-hands-praying"></i>
+              </div>
+              <div>
+                <div id="memorial-btn-title" class="font-extrabold text-base sm:text-lg">صدقة جارية ودعاء للمتوفين 🤍</div>
+                <div id="memorial-btn-subtitle" class="cta-sub text-xs sm:text-sm transition-colors" style="color: var(--muted-text);">اللهم ارحمهم واغفر لهم واجعل مثواهم الجنة</div>
+              </div>
+            </div>
+            <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform group-hover:-translate-x-1" style="background: rgba(16, 185, 129, 0.12);">
+              <i class="fa-solid fa-arrow-left text-sm"></i>
+            </div>
+          </button>
+        </div>
+
+        <!-- مشاركة الصفحة -->
+        <div class="mt-4 flex justify-center">
+          <button onclick="sharePage()" class="share-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold cursor-pointer">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span id="txt-share">شارك الصفحة</span>
+          </button>
+        </div>
+
+        <!-- QR الصفحة -->
+        <div class="mt-5">
+          <div class="social-card qr-card rounded-2xl text-center">
+            <div id="txt-qr-title-main" class="text-[13px] font-extrabold mb-1" style="color: var(--primary-color);">امسح الكود وافتح الصفحة</div>
+            <div id="txt-qr-sub-main" class="text-[11px] mb-3" style="color: var(--muted-text);">من كاميرا أي موبايل تاني</div>
+            <div class="qr-box"><canvas id="qr-canvas-main" width="600" height="600"></canvas></div>
+            <div id="qr-note-main" class="qr-empty mt-2.5" style="color: var(--muted-text);"></div>
+            <button onclick="downloadQR('main')" class="share-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold cursor-pointer mt-3">
+              <i class="fa-solid fa-download"></i><span id="txt-qr-btn-main">تنزيل QR</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: MEMORIAL & PRAYERS PAGE (صفحة المتوفين) ==================== -->
+      <section id="view-memorial" class="view-section view-hidden w-full">
+        
+        <!-- Back Navigation Header (Triggers Curtain Transition back to Main) -->
+        <div class="flex items-center justify-between mb-6">
+          <button onclick="navigateWithCurtain('main')" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-sm font-bold transition cursor-pointer social-card">
+            <i class="fa-solid fa-arrow-right" style="color: var(--primary-color);"></i>
+            <span id="txt-mem-back">العودة للرئيسية</span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full social-card">
+            <i class="fa-solid fa-mosque text-xs" style="color: var(--primary-color);"></i>
+            <span id="txt-mem-badge" class="text-xs font-bold">صدقة جارية</span>
+          </div>
+        </div>
+
+        <!-- Memorial Header Card -->
+        <div class="social-card rounded-3xl p-6 text-center mb-6">
+          <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-2xl" style="background: rgba(16, 185, 129, 0.14); color: var(--primary-color); border: 1px solid rgba(16, 185, 129, 0.3);">
+            <i class="fa-solid fa-book-quran"></i>
+          </div>
+          <h2 id="memorial-page-title" class="text-2xl sm:text-3xl font-black mb-2">دعاء للمتوفين 🤍</h2>
+          <p id="txt-mem-verse" class="font-quran text-xl sm:text-2xl leading-relaxed mb-2" style="color: var(--primary-color);">﴿ رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾</p>
+          <p id="memorial-page-desc" class="text-xs sm:text-sm leading-relaxed" style="color: var(--muted-text);">
+            نسألكم الدعاء لهم بالرحمة والمغفرة وقراءة الفاتحة على أرواحهم الطاهرة
+          </p>
+        </div>
+
+        <!-- Deceased Names Cards -->
+        <div class="mb-6">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider mb-3 px-1 flex items-center gap-2" style="color: var(--primary-color);">
+            <i class="fa-solid fa-heart"></i>
+            <span id="txt-mem-list">أحباؤنا في ذمة الله</span>
+          </h3>
+          <div id="deceased-list-container" class="space-y-3">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Interactive Tasbih / Dua Counter for the Deceased -->
+        <div class="social-card rounded-3xl p-5 mb-6 text-center">
+          <div id="txt-mem-counter" class="text-xs font-bold mb-1" style="color: var(--primary-color);">عداد الاستغفار والتسبيح على أرواحهم</div>
+          <div id="tasbih-phrase" class="font-quran text-xl font-bold mb-4">اللهم اغفر لهم وارحمهم وعافهم واعف عنهم</div>
+          
+          <div class="flex items-center justify-center gap-3">
+            <button onclick="incrementTasbih()" class="px-6 py-3.5 rounded-2xl font-extrabold text-white shadow-lg transition-transform active:scale-95 cursor-pointer flex items-center gap-2.5" style="background: linear-gradient(135deg, var(--primary-color), #059669);">
+              <i class="fa-solid fa-fingerprint text-lg"></i>
+              <span id="txt-tasbih-btn">اضغط للدعاء والتسبيح</span>
+              <span id="tasbih-count" class="px-2.5 py-0.5 rounded-xl bg-black/25 text-white font-en font-black text-base">0</span>
+            </button>
+            <button id="btn-tasbih-reset" onclick="resetTasbih()" title="تصفير العداد" class="w-12 h-12 rounded-2xl social-card flex items-center justify-center transition cursor-pointer" style="color: var(--muted-text);">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Supplications (أدعية جامعة للمتوفين) -->
+        <div id="prayers-container" class="space-y-3.5 mb-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- QR الصفحة -->
+        <div class="mt-6">
+          <div class="social-card qr-card rounded-2xl text-center">
+            <div id="txt-qr-title-mem" class="text-[13px] font-extrabold mb-1" style="color: var(--primary-color);">امسح الكود وافتح الصفحة</div>
+            <div id="txt-qr-sub-mem" class="text-[11px] mb-3" style="color: var(--muted-text);">من كاميرا أي موبايل تاني</div>
+            <div class="qr-box"><canvas id="qr-canvas-mem" width="600" height="600"></canvas></div>
+            <div id="qr-note-mem" class="qr-empty mt-2.5" style="color: var(--muted-text);"></div>
+            <button onclick="downloadQR('mem')" class="share-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold cursor-pointer mt-3">
+              <i class="fa-solid fa-download"></i><span id="txt-qr-btn-mem">تنزيل QR</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ==================== FOOTER (EXACT STYLE FROM SCREENSHOT) ==================== -->
+    <footer class="mt-10 pt-6 text-center space-y-1.5" style="border-top: 1px solid var(--border-color);">
+      <p id="txt-footer-copy" class="text-xs sm:text-sm font-medium" style="color: var(--muted-text);">© 2026. جميع الحقوق محفوظة.</p>
+      <p class="text-xs sm:text-sm font-semibold" style="color: var(--muted-text);">
+        <span id="txt-footer-credit">تم إنشاء جميع العناصر بواسطة</span>
+        <a id="footer-author-link" href="https://www.facebook.com/yousrykhalid13" target="_blank" rel="noopener noreferrer" class="font-extrabold transition hover:underline underline-offset-4" style="color: var(--primary-color);">
+          يسري خالد
+        </a>
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- ==================== ADMIN CONTROL PANEL MODAL / DRAWER ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-[9990] hidden">
+    <!-- Backdrop -->
+    <div onclick="closeAdminDrawer()" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Drawer Content -->
+    <div class="fixed inset-y-0 left-0 w-full max-w-xl bg-[#0a0f0d] border-r border-white/15 shadow-2xl flex flex-col z-10 overflow-hidden text-slate-100">
+      
+      <!-- Admin Header -->
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-[#0f1714]">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div>
+            <h2 class="font-black text-base sm:text-lg text-white">لوحة تحكم Yousrykhalid</h2>
+            <p class="text-xs text-slate-400">تحكم شامل في المظهر، الألوان، الصورة، الروابط، وصفحة المتوفين</p>
+          </div>
+        </div>
+        <button onclick="closeAdminDrawer()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex overflow-x-auto border-b border-white/10 bg-[#0c1310] px-2 pt-2 gap-1 shrink-0">
+        <button onclick="switchAdminTab('colors')" id="tab-btn-colors" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold whitespace-nowrap transition bg-white/10 text-emerald-400 border-b-2 border-emerald-400 cursor-pointer">
+          <i class="fa-solid fa-palette ml-1"></i> الألوان والمظهر
+        </button>
+        <button onclick="switchAdminTab('photo')" id="tab-btn-photo" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold whitespace-nowrap transition text-slate-400 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-image ml-1"></i> الصورة وأبعادها
+        </button>
+        <button onclick="switchAdminTab('profile')" id="tab-btn-profile" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold whitespace-nowrap transition text-slate-400 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-user-pen ml-1"></i> النصوص والستارة
+        </button>
+        <button onclick="switchAdminTab('links')" id="tab-btn-links" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold whitespace-nowrap transition text-slate-400 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-link ml-1"></i> الروابط
+        </button>
+        <button onclick="switchAdminTab('memorial')" id="tab-btn-memorial" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold whitespace-nowrap transition text-slate-400 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-hands-praying ml-1"></i> المتوفين
+        </button>
+        <button onclick="switchAdminTab('publish')" id="tab-btn-publish" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold whitespace-nowrap transition text-emerald-400 hover:text-emerald-300 cursor-pointer">
+          <i class="fa-solid fa-rocket ml-1"></i> النشر للجميع
+        </button>
+      </div>
+
+      <!-- Admin Scrollable Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-6">
+
+        <!-- TAB 1: COLORS & THEME -->
+        <div id="admin-tab-colors" class="admin-tab-content space-y-5">
+          <!-- Default Theme Mode for All Visitors -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+            <h3 class="font-bold text-sm text-emerald-400">الوضع الافتراضي عند فتح الصفحة للزوار</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="setDefaultThemeMode('dark')" id="btn-mode-dark" class="p-3 rounded-xl border border-emerald-400 bg-emerald-500/15 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-moon text-emerald-400"></i> الوضع الليلي (أسود)
+              </button>
+              <button onclick="setDefaultThemeMode('light')" id="btn-mode-light" class="p-3 rounded-xl border border-white/10 bg-white/5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-sun text-amber-400"></i> الوضع النهاري (أبيض)
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <h3 class="font-bold text-sm mb-3 text-emerald-400">قوالب ألوان سريعة</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <button onclick="applyPresetTheme('#10b981', '#6366f1', '#060908', 'dark')" class="p-2.5 rounded-xl border border-white/10 bg-[#060908] hover:border-emerald-400 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full bg-[#10b981]"></span> زمردي داكن (الأساسي)
+              </button>
+              <button onclick="applyPresetTheme('#10b981', '#6366f1', '#f8fafc', 'light')" class="p-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 hover:border-emerald-500 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full bg-[#10b981]"></span> زمردي أبيض (الأساسي)
+              </button>
+              <button onclick="applyPresetTheme('#d4af37', '#f59e0b', '#090b10', 'dark')" class="p-2.5 rounded-xl border border-white/10 bg-[#090b10] hover:border-amber-400 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full bg-[#d4af37]"></span> ذهبي ملكي
+              </button>
+              <button onclick="applyPresetTheme('#38bdf8', '#818cf8', '#060913', 'dark')" class="p-2.5 rounded-xl border border-white/10 bg-[#060913] hover:border-sky-400 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full bg-[#38bdf8]"></span> أزرق سماوي
+              </button>
+              <button onclick="applyPresetTheme('#a855f7', '#ec4899', '#0b0713', 'dark')" class="p-2.5 rounded-xl border border-white/10 bg-[#0b0713] hover:border-purple-400 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full bg-[#a855f7]"></span> بنفسجي نيون
+              </button>
+              <button onclick="applyPresetTheme('#f43f5e', '#fb7185', '#0f070a', 'dark')" class="p-2.5 rounded-xl border border-white/10 bg-[#0f070a] hover:border-rose-400 text-xs font-bold flex items-center gap-2 cursor-pointer">
+                <span class="w-4 h-4 rounded-full bg-[#f43f5e]"></span> ياقوتي أحمر
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <label class="block text-xs font-bold text-slate-300 mb-2">اللون الأساسي (الزمردي / التمييز)</label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="inp-primary-color" oninput="updateConfigFromUI()" class="w-11 h-11 rounded-xl cursor-pointer bg-transparent border-0" />
+                <span id="val-primary-color" class="font-en text-xs text-slate-300 uppercase"></span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <label class="block text-xs font-bold text-slate-300 mb-2">اللون الثانوي (التدرج)</label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="inp-secondary-color" oninput="updateConfigFromUI()" class="w-11 h-11 rounded-xl cursor-pointer bg-transparent border-0" />
+                <span id="val-secondary-color" class="font-en text-xs text-slate-300 uppercase"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PHOTO CONTROLS (عرض، طول، تحريك، زووم، تغيير) -->
+        <div id="admin-tab-photo" class="admin-tab-content hidden space-y-5">
+          
+          <!-- Upload or URL -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <label class="block text-xs font-bold text-emerald-400">تغيير الصورة الشخصية (من جهازك أو رابط مباشر)</label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <label class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 cursor-pointer text-xs font-bold transition">
+                <i class="fa-solid fa-upload"></i>
+                <span>اختر صورة من الهاتف / الكمبيوتر</span>
+                <input type="file" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <button onclick="openPhotoEditor('profile')" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-crop-simple text-emerald-400"></i>
+              <span>تكبير وتحريك الصورة بالإصبع</span>
+            </button>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">أو ضع رابط الصورة مباشرة (URL):</label>
+              <input type="text" id="inp-avatar-url" oninput="updateConfigFromUI()" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white font-en focus:border-emerald-400 outline-none" />
+            </div>
+          </div>
+
+          <!-- Size & Shape Controls -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+            <h4 class="text-xs font-bold text-emerald-400">التحكم في العرض والطول والشكل</h4>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">عرض الصورة (أوسع / أضيق)</span>
+                <span id="lbl-img-width" class="font-en text-emerald-400 font-bold">145px</span>
+              </div>
+              <input type="range" id="inp-img-width" min="80" max="280" step="2" oninput="updateConfigFromUI()" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">ارتفاع الصورة (أطول / أقصر)</span>
+                <span id="lbl-img-height" class="font-en text-emerald-400 font-bold">145px</span>
+              </div>
+              <input type="range" id="inp-img-height" min="80" max="280" step="2" oninput="updateConfigFromUI()" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">استدارة الحواف (دائري 50% أو مربع بحواف)</span>
+                <span id="lbl-img-radius" class="font-en text-emerald-400 font-bold">50%</span>
+              </div>
+              <input type="range" id="inp-img-radius" min="0" max="50" step="1" oninput="updateConfigFromUI()" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Position & Zoom Controls -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+            <h4 class="text-xs font-bold text-emerald-400">تحريك الصورة داخل الإطار والتقريب</h4>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">تكبير / تصغير الصورة (Zoom)</span>
+                <span id="lbl-img-scale" class="font-en text-emerald-400 font-bold">1.0x</span>
+              </div>
+              <input type="range" id="inp-img-scale" min="0.8" max="2.5" step="0.05" oninput="updateConfigFromUI()" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">تحريك أفقي (يمين / يسار)</span>
+                <span id="lbl-img-pos-x" class="font-en text-emerald-400 font-bold">50%</span>
+              </div>
+              <input type="range" id="inp-img-pos-x" min="0" max="100" step="1" oninput="updateConfigFromUI()" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">تحريك رأسي (فوق / تحت)</span>
+                <span id="lbl-img-pos-y" class="font-en text-emerald-400 font-bold">50%</span>
+              </div>
+              <input type="range" id="inp-img-pos-y" min="0" max="100" step="1" oninput="updateConfigFromUI()" class="w-full" />
+            </div>
+
+            <button onclick="resetImageSettings()" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 transition cursor-pointer">
+              إعادة ضبط أبعاد وموضع الصورة
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: TEXTS & CURTAIN -->
+        <div id="admin-tab-profile" class="admin-tab-content hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">الاسم بالإنجليزي (يُكتب تلقائياً في الأعلى)</label>
+              <input type="text" id="inp-en-name" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white font-en focus:border-emerald-400 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">اللقب بالعربي (أسفل الاسم الإنجليزي)</label>
+              <input type="text" id="inp-ar-name" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">النص التعريفي (البايو)</label>
+              <textarea id="inp-bio" rows="2" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">رابط الحقوق أسفل الصفحة (فيسبوك يسري خالد)</label>
+              <input type="text" id="inp-footer-url" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white font-en focus:border-emerald-400 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">لينك الصفحة (للكود QR لو الملف مفتوح من الموبايل)</label>
+              <input type="text" id="inp-page-url" oninput="updateConfigFromUI()" placeholder="https://..." dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white font-en focus:border-emerald-400 outline-none" />
+            </div>          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3.5">
+            <h4 class="text-sm font-bold text-emerald-400">نصوص الصفحة الرئيسية</h4>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">الاسم في الشريط العلوي</label>
+              <input type="text" id="inp-brand-name" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص الحقوق في الفوتر</label>
+              <input type="text" id="inp-footer-copy" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص «تم إنشاء…» في الفوتر</label>
+              <input type="text" id="inp-footer-credit" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">اسم صاحب الحقوق في الفوتر</label>
+              <input type="text" id="inp-footer-author" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص زرار المشاركة</label>
+              <input type="text" id="inp-share-label" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3.5">
+            <h4 class="text-sm font-bold text-emerald-400">نصوص صفحة المتوفين</h4>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص زرار «العودة للرئيسية»</label>
+              <input type="text" id="inp-mem-back" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص الشارة العلوية (صدقة جارية)</label>
+              <input type="text" id="inp-mem-badge" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">الآية تحت عنوان الصفحة (من غير الأقواس)</label>
+              <input type="text" id="inp-mem-verse" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">عنوان قسم الأسماء</label>
+              <input type="text" id="inp-mem-list" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">الجملة تحت اسم كل متوفي</label>
+              <input type="text" id="inp-mem-person" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">عنوان قسم عدّاد التسبيح</label>
+              <input type="text" id="inp-mem-counter" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">الذكر اللي في العدّاد الكبير</label>
+              <input type="text" id="inp-mem-phrase" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص زرار العدّاد الكبير</label>
+              <input type="text" id="inp-mem-btn-label" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص زرار التسبيح بتاع كل متوفي</label>
+              <input type="text" id="inp-person-btn" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">عنوان زرار التصفير (يظهر بالضغط المطوّل)</label>
+              <input type="text" id="inp-reset-title" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3.5">
+            <h4 class="text-sm font-bold text-emerald-400">نصوص كارت الـQR</h4>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">عنوان كارت الـQR</label>
+              <input type="text" id="inp-qr-title" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">السطر تحت عنوان الـQR</label>
+              <input type="text" id="inp-qr-sub" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">نص زرار تنزيل الـQR</label>
+              <input type="text" id="inp-qr-btn" oninput="updateConfigFromUI()" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:border-emerald-400 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: LINKS MANAGER -->
+        <div id="admin-tab-links" class="admin-tab-content hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-400">إدارة روابط التواصل الاجتماعي</h3>
+            <button onclick="addNewLink()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 hover:opacity-90 cursor-pointer">
+              <i class="fa-solid fa-plus"></i> إضافة رابط
+            </button>
+          </div>
+          <div id="admin-links-list" class="space-y-3">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 5: MEMORIAL PAGE MANAGER -->
+        <div id="admin-tab-memorial" class="admin-tab-content hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-emerald-400">أسماء المتوفين (رحمهم الله)</h3>
+              <button onclick="addNewDeceased()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold flex items-center gap-1 cursor-pointer">
+                <i class="fa-solid fa-plus"></i> إضافة اسم
+              </button>
+            </div>
+            <div id="admin-deceased-list" class="space-y-2.5">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-emerald-400">الأدعية في صفحة المتوفين</h3>
+              <button onclick="addNewPrayer()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold flex items-center gap-1 cursor-pointer">
+                <i class="fa-solid fa-plus"></i> إضافة دعاء
+              </button>
+            </div>
+            <div id="admin-prayers-list" class="space-y-2.5">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: PUBLISH & EXPORT FOR EVERYONE -->
+        <div id="admin-tab-publish" class="admin-tab-content hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+            <div class="flex items-center gap-2.5 text-emerald-400 font-extrabold text-sm">
+              <i class="fa-solid fa-globe text-lg"></i>
+              <span>كيف تجعل الألوان والصورة والتعديلات تظهر عند كل الناس؟</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              عند الضغط على <strong>"تحميل ملف الصفحة النهائي (index.html)"</strong> سيتم دمج كل ألوانك وصورتك وروابطك والوضع الافتراضي داخل الكود مباشرة. ارفع هذا الملف على الاستضافة وسيفتح عند جميع الزوار من أول مرة بنفس التعديلات!
+            </p>
+            <button onclick="exportStandaloneHTML()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-file-arrow-down text-lg"></i>
+              <span>تحميل ملف الصفحة النهائي للرفع (index.html)</span>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <h4 class="text-xs font-bold text-emerald-400">حفظ محلي أو مشاركة رابط بالإعدادات</h4>
+            <button onclick="saveToLocalStorage(true)" class="w-full py-3 px-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 hover:bg-emerald-500/30 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>حفظ التعديلات في المتصفح الحالي</span>
+            </button>
+
+            <button onclick="copyShareableConfigLink()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-share-nodes text-emerald-400"></i>
+              <span>نسخ رابط مباشر يحمل ألوانك وإعداداتك</span>
+            </button>
+
+            <button onclick="resetAllToDefault()" class="w-full py-2.5 px-4 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>استعادة الإعدادات الافتراضية</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Admin Footer Quick Save -->
+      <div class="p-4 border-t border-white/10 bg-[#0f1714] flex items-center gap-3">
+        <button onclick="saveToLocalStorage(true)" class="flex-1 py-3 rounded-xl font-extrabold text-xs text-white shadow-lg transition hover:opacity-95 cursor-pointer" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+          <i class="fa-solid fa-check ml-1"></i> حفظ المعاينة
+        </button>
+        <button onclick="exportStandaloneHTML()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg transition cursor-pointer">
+          <i class="fa-solid fa-download ml-1"></i> تصدير للرفع للجمهور
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== PHOTO EDITOR (zoom + drag) ==================== -->
+  <div id="photo-editor" class="fixed inset-0 z-[10000] hidden">
+    <div class="fixed inset-0 bg-black/85 backdrop-blur-sm" onclick="closePhotoEditor()"></div>
+    <div class="fixed inset-x-3 top-1/2 -translate-y-1/2 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[380px] rounded-3xl p-5 shadow-2xl" style="background:#0b1210;border:1px solid rgba(255,255,255,.1)">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-extrabold text-emerald-400" id="photo-editor-title">تعديل الصورة</h3>
+        <button onclick="closePhotoEditor()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="flex justify-center mb-3">
+        <div id="photo-editor-stage" class="rounded-full overflow-hidden relative cursor-move select-none" style="width:200px;height:200px;background:#050807;border:2px solid rgba(16,185,129,.45);touch-action:none">
+          <img id="photo-editor-img" alt="" style="width:100%;height:100%;object-fit:cover;pointer-events:none;display:block">
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-400 text-center mb-3">اسحب الصورة بصباعك عشان تحركها، واستخدم الشريط للتكبير</p>
+      <input type="range" id="photo-editor-zoom" min="1" max="3" step="0.02" value="1" class="w-full mb-4" oninput="editorSetZoom(this.value)" />
+      <label class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer mb-3">
+        <i class="fa-solid fa-image"></i><span>اختر صورة من الهاتف</span>
+        <input type="file" accept="image/*" onchange="editorPickFile(event)" class="hidden" />
+      </label>
+      <div class="flex gap-2">
+        <button onclick="editorApply()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm cursor-pointer">تم</button>
+        <button onclick="closePhotoEditor()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold text-sm cursor-pointer">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden textarea for safe clipboard copy -->
+  <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0 pointer-events-none"></textarea>
+
+  <script>
+    /**
+     * DEFAULT CONFIGURATION OBJECT
+     * Baked directly into the exported HTML so every visitor sees your exact theme, photo, and links.
+     */
+/* QR encoder (byte mode, ECC level M, versions 1-10) - self contained */
+var QR = (function () {
+  // [totalCodewords, ecPerBlock, [[blockCount, dataPerBlock], ...]]
+  var TABLE = [
+    null,
+    [26, 10, [[1, 16]]],
+    [44, 16, [[1, 28]]],
+    [70, 26, [[1, 44]]],
+    [100, 18, [[2, 32]]],
+    [134, 24, [[2, 43]]],
+    [172, 16, [[4, 27]]],
+    [196, 18, [[4, 31]]],
+    [242, 22, [[2, 38], [2, 39]]],
+    [292, 22, [[3, 36], [2, 37]]],
+    [346, 26, [[4, 43], [1, 44]]]
+  ];
+  var ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+
+  // ---- GF(256) ----
+  var EXP = new Array(512), LOG = new Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+  function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+  function rsGen(n) {
+    var g = [1];
+    for (var i = 0; i < n; i++) {
+      var ng = new Array(g.length + 1);
+      for (var k = 0; k < ng.length; k++) ng[k] = 0;
+      for (var j = 0; j < g.length; j++) {
+        ng[j] ^= g[j];
+        ng[j + 1] ^= gmul(g[j], EXP[i]);
+      }
+      g = ng;
+    }
+    return g;
+  }
+
+  function rsRemainder(data, ecLen) {
+    var gen = rsGen(ecLen);
+    var res = data.concat(new Array(ecLen));
+    for (var i = 0; i < ecLen; i++) res[data.length + i] = 0;
+    for (var i2 = 0; i2 < data.length; i2++) {
+      var factor = res[i2];
+      if (factor !== 0) {
+        for (var j = 0; j < gen.length; j++) res[i2 + j] ^= gmul(gen[j], factor);
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  function utf8(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c < 0xdc00) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function dataCapacity(v) {
+    var t = TABLE[v], total = 0;
+    for (var i = 0; i < t[2].length; i++) total += t[2][i][0] * t[2][i][1];
+    return total;
+  }
+
+  function buildCodewords(bytes, v) {
+    var bits = [];
+    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
+    push(4, 4);                                  // byte mode
+    push(bytes.length, v <= 9 ? 8 : 16);         // char count
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+
+    var capacityBits = dataCapacity(v) * 8;
+    for (var t = 0; t < 4 && bits.length < capacityBits; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var codewords = [];
+    for (var b = 0; b < bits.length; b += 8) {
+      var byte = 0;
+      for (var k = 0; k < 8; k++) byte = (byte << 1) | bits[b + k];
+      codewords.push(byte);
+    }
+    var pad = [0xEC, 0x11], p = 0;
+    while (codewords.length < dataCapacity(v)) { codewords.push(pad[p % 2]); p++; }
+    return codewords;
+  }
+
+  function interleave(dataCodewords, v) {
+    var t = TABLE[v], ecLen = t[1], groups = t[2];
+    var blocks = [], offset = 0;
+    for (var g = 0; g < groups.length; g++) {
+      for (var c = 0; c < groups[g][0]; c++) {
+        var block = dataCodewords.slice(offset, offset + groups[g][1]);
+        offset += groups[g][1];
+        blocks.push({ data: block, ec: rsRemainder(block, ecLen) });
+      }
+    }
+    var maxData = 0;
+    for (var i = 0; i < blocks.length; i++) maxData = Math.max(maxData, blocks[i].data.length);
+    var out = [];
+    for (var i2 = 0; i2 < maxData; i2++) {
+      for (var b = 0; b < blocks.length; b++) {
+        if (i2 < blocks[b].data.length) out.push(blocks[b].data[i2]);
+      }
+    }
+    for (var i3 = 0; i3 < ecLen; i3++) {
+      for (var b2 = 0; b2 < blocks.length; b2++) out.push(blocks[b2].ec[i3]);
+    }
+    return out;
+  }
+
+  function Matrix(size) {
+    this.size = size;
+    this.modules = [];
+    this.isFn = [];
+    for (var y = 0; y < size; y++) {
+      var row = [], frow = [];
+      for (var x = 0; x < size; x++) { row.push(0); frow.push(false); }
+      this.modules.push(row); this.isFn.push(frow);
+    }
+  }
+  Matrix.prototype.setFn = function (x, y, dark) {
+    if (x < 0 || y < 0 || x >= this.size || y >= this.size) return;
+    this.modules[y][x] = dark ? 1 : 0;
+    this.isFn[y][x] = true;
+  };
+  Matrix.prototype.get = function (x, y) { return this.modules[y][x]; };
+
+  function drawFinder(m, cx, cy) {
+    for (var dy = -4; dy <= 4; dy++) {
+      for (var dx = -4; dx <= 4; dx++) {
+        var dist = Math.max(Math.abs(dx), Math.abs(dy));
+        m.setFn(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+      }
+    }
+  }
+  function drawAlign(m, cx, cy) {
+    for (var dy = -2; dy <= 2; dy++) {
+      for (var dx = -2; dx <= 2; dx++) {
+        m.setFn(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+    }
+  }
+
+  function drawFormat(m, mask) {
+    var size = m.size;
+    var data = (0 << 3) | mask;   // ECC level M = 0
+    var rem = data;
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >> 9) & 1) * 0x537);
+    var bits = ((data << 10) | rem) ^ 0x5412;
+    function bit(n) { return (bits >> n) & 1; }
+
+    for (var a = 0; a <= 5; a++) m.setFn(8, a, bit(a));
+    m.setFn(8, 7, bit(6));
+    m.setFn(8, 8, bit(7));
+    m.setFn(7, 8, bit(8));
+    for (var b = 9; b < 15; b++) m.setFn(14 - b, 8, bit(b));
+
+    for (var c = 0; c < 8; c++) m.setFn(size - 1 - c, 8, bit(c));
+    for (var d = 8; d < 15; d++) m.setFn(8, size - 15 + d, bit(d));
+    m.setFn(8, size - 8, 1);
+  }
+
+  function drawVersion(m, v) {
+    if (v < 7) return;
+    var rem = v;
+    for (var i = 0; i < 12; i++) rem = (rem << 1) ^ (((rem >> 11) & 1) * 0x1F25);
+    var bits = (v << 12) | rem;
+    for (var j = 0; j < 18; j++) {
+      var b = (bits >> j) & 1;
+      var a = m.size - 11 + (j % 3);
+      var c = Math.floor(j / 3);
+      m.setFn(a, c, b);
+      m.setFn(c, a, b);
+    }
+  }
+
+  function drawFunctions(m, v) {
+    var size = m.size;
+    for (var i = 0; i < size; i++) {
+      m.setFn(6, i, i % 2 === 0);
+      m.setFn(i, 6, i % 2 === 0);
+    }
+    drawFinder(m, 3, 3);
+    drawFinder(m, size - 4, 3);
+    drawFinder(m, 3, size - 4);
+    var pos = ALIGN[v];
+    for (var a = 0; a < pos.length; a++) {
+      for (var b = 0; b < pos.length; b++) {
+        if ((a === 0 && b === 0) || (a === 0 && b === pos.length - 1) || (a === pos.length - 1 && b === 0)) continue;
+        drawAlign(m, pos[a], pos[b]);
+      }
+    }
+    drawFormat(m, 0);
+    drawVersion(m, v);
+  }
+
+  function drawCodewords(m, codewords) {
+    var size = m.size, i = 0, total = codewords.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var j = 0; j < 2; j++) {
+          var x = right - j;
+          var upward = ((right + 1) & 2) === 0;
+          var y = upward ? size - 1 - vert : vert;
+          if (!m.isFn[y][x] && i < total) {
+            m.modules[y][x] = (codewords[i >>> 3] >> (7 - (i & 7))) & 1;
+            i++;
+          }
+        }
+      }
+    }
+  }
+
+  function maskBit(mask, x, y) {
+    switch (mask) {
+      case 0: return (x + y) % 2 === 0;
+      case 1: return y % 2 === 0;
+      case 2: return x % 3 === 0;
+      case 3: return (x + y) % 3 === 0;
+      case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+      case 5: return ((x * y) % 2) + ((x * y) % 3) === 0;
+      case 6: return (((x * y) % 2) + ((x * y) % 3)) % 2 === 0;
+      case 7: return (((x + y) % 2) + ((x * y) % 3)) % 2 === 0;
+    }
+    return false;
+  }
+
+  function applyMask(m, mask) {
+    for (var y = 0; y < m.size; y++) {
+      for (var x = 0; x < m.size; x++) {
+        if (!m.isFn[y][x] && maskBit(mask, x, y)) m.modules[y][x] ^= 1;
+      }
+    }
+  }
+
+  function penalty(m) {
+    var size = m.size, score = 0, x, y, run, color;
+
+    // rule 1: runs of 5+
+    for (y = 0; y < size; y++) {
+      run = 1; color = m.modules[y][0];
+      for (x = 1; x < size; x++) {
+        if (m.modules[y][x] === color) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; color = m.modules[y][x]; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (x = 0; x < size; x++) {
+      run = 1; color = m.modules[0][x];
+      for (y = 1; y < size; y++) {
+        if (m.modules[y][x] === color) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; color = m.modules[y][x]; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+
+    // rule 2: 2x2 blocks
+    for (y = 0; y < size - 1; y++) {
+      for (x = 0; x < size - 1; x++) {
+        var c0 = m.modules[y][x];
+        if (c0 === m.modules[y][x + 1] && c0 === m.modules[y + 1][x] && c0 === m.modules[y + 1][x + 1]) score += 3;
+      }
+    }
+
+    // rule 3: finder-like patterns
+    var pat = [1, 0, 1, 1, 1, 0, 1];
+    function matches(get, start) {
+      for (var k = 0; k < 7; k++) if (get(start + k) !== pat[k]) return false;
+      var before = true, after = true;
+      for (var b = 1; b <= 4; b++) { if (start - b < 0 || get(start - b) !== 0) { before = false; break; } }
+      for (var a = 1; a <= 4; a++) { if (start + 6 + a >= size || get(start + 6 + a) !== 0) { after = false; break; } }
+      return before || after;
+    }
+    for (y = 0; y < size; y++) {
+      (function (yy) {
+        var g = function (i) { return m.modules[yy][i]; };
+        for (var s = 0; s + 6 < size; s++) if (matches(g, s)) score += 40;
+      })(y);
+    }
+    for (x = 0; x < size; x++) {
+      (function (xx) {
+        var g = function (i) { return m.modules[i][xx]; };
+        for (var s = 0; s + 6 < size; s++) if (matches(g, s)) score += 40;
+      })(x);
+    }
+
+    // rule 4: dark ratio
+    var dark = 0;
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) dark += m.modules[y][x];
+    var ratio = dark / (size * size);
+    score += Math.floor(Math.abs(ratio * 100 - 50) / 5) * 10;
+    return score;
+  }
+
+  function encode(text, opts) {
+    opts = opts || {};
+    var bytes = utf8(String(text));
+    var v = 1;
+    for (; v <= 10; v++) {
+      var headerBits = 4 + (v <= 9 ? 8 : 16);
+      if (headerBits + bytes.length * 8 <= dataCapacity(v) * 8) break;
+    }
+    if (v > 10) return null;
+
+    var codewords = interleave(buildCodewords(bytes, v), v);
+    var size = 17 + 4 * v;
+
+    var bestScore = Infinity, bestMask = 0, bestM = null;
+    var forced = (typeof opts.mask === "number") ? opts.mask : null;
+    for (var mask = 0; mask < 8; mask++) {
+      if (forced !== null && mask !== forced) continue;
+      var m = new Matrix(size);
+      drawFunctions(m, v);
+      drawCodewords(m, codewords);
+      applyMask(m, mask);
+      drawFormat(m, mask);
+      var p = penalty(m);
+      if (p < bestScore) { bestScore = p; bestMask = mask; bestM = m; }
+    }
+    var out = bestM;
+    return {
+      version: v,
+      size: size,
+      mask: forced !== null ? forced : bestMask,
+      modules: out.modules,
+      rows: (function () {
+        var rows = [];
+        for (var y = 0; y < size; y++) {
+          var s = "";
+          for (var x = 0; x < size; x++) s += out.modules[y][x] ? "1" : "0";
+          rows.push(s);
+        }
+        return rows;
+      })()
+    };
+  }
+
+  return { encode: encode };
+})();
+
+    /*__CONFIG_START__*/
+    const DEFAULT_CONFIG = {
+      theme: {
+        mode: "dark",
+        primaryColor: "#10b981",
+        secondaryColor: "#6366f1"
+      },
+      profile: {
+        arName: "اللورد ☝",
+        enName: "Yousrykhalid",
+        bio: "أهلاً بك في صفحتي الرسمية • تواصل معي عبر جميع منصاتي الاجتماعية",
+        footerUrl: "https://www.facebook.com/yousrykhalid13",
+        pageUrl: "",
+        avatarUrl: "data:image/jpeg;base64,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",
+        imgWidth: 145,
+        imgHeight: 145,
+        imgRadius: 50,
+        imgScale: 1,
+        imgPosX: 50,
+        imgPosY: 50
+      },
+      links: [
+        {
+          id: "wa",
+          title: "واتساب",
+          subtitle: "تواصل مباشر عبر الواتساب",
+          url: "https://wa.me/201107587117",
+          icon: "fa-brands fa-whatsapp",
+          color: "#25D366",
+          visible: true
+        },
+        {
+          id: "tiktok",
+          title: "تيك توك",
+          subtitle: "@yousrykhalid1",
+          url: "https://www.tiktok.com/@yousrykhalid1",
+          icon: "fa-brands fa-tiktok",
+          color: "#ff0050",
+          visible: true
+        },
+        {
+          id: "facebook",
+          title: "فيسبوك",
+          subtitle: "الصفحة الرسمية على فيسبوك",
+          url: "https://www.facebook.com/yousrykhalid13",
+          icon: "fa-brands fa-facebook-f",
+          color: "#1877F2",
+          visible: true
+        },
+        {
+          id: "instagram",
+          title: "انستجرام",
+          subtitle: "@yousrykhalid11",
+          url: "https://www.instagram.com/yousrykhalid11",
+          icon: "fa-brands fa-instagram",
+          color: "#E4405F",
+          visible: true
+        },
+        {
+          id: "threads",
+          title: "ثريدز",
+          subtitle: "@yousrykhalid11",
+          url: "https://www.threads.net/@yousrykhalid11",
+          icon: "fa-brands fa-threads",
+          color: "#94a3b8",
+          visible: true
+        },
+        {
+          id: "x",
+          title: "إكس (تويتر)",
+          subtitle: "@yousrykhalp1",
+          url: "https://x.com/yousrykhalp1",
+          icon: "fa-brands fa-x-twitter",
+          color: "#38bdf8",
+          visible: true
+        }
+      ],
+      texts: {
+        brandName: "Yousrykhalid",
+        footerCopyright: "© 2026. جميع الحقوق محفوظة.",
+        footerCredit: "تم إنشاء جميع العناصر بواسطة",
+        footerAuthor: "يسري خالد",
+        shareLabel: "شارك الصفحة",
+        qrTitle: "امسح الكود وافتح الصفحة",
+        qrSubtitle: "من كاميرا أي موبايل تاني",
+        qrDownload: "تنزيل QR",
+        memBack: "العودة للرئيسية",
+        memBadge: "صدقة جارية",
+        memVerse: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+        memListTitle: "أحباؤنا في ذمة الله",
+        memPersonLine: "اللهم اغفر له وارحمه واجعل قبره روضة من رياض الجنة",
+        memCounterTitle: "عداد الاستغفار والتسبيح على أرواحهم",
+        memTasbihPhrase: "اللهم اغفر لهم وارحمهم وعافهم واعف عنهم",
+        memTasbihButton: "اضغط للدعاء والتسبيح",
+        personTasbihButton: "سبّح",
+        tasbihResetTitle: "تصفير العداد"
+      },
+      memorial: {
+        btnTitle: "صدقة جارية ودعاء للمتوفين 🤍",
+        btnSubtitle: "اللهم ارحمهم واغفر لهم واجعل مثواهم الجنة",
+        pageTitle: "دعاء للمتوفين 🤍",
+        pageDesc: "نسألكم الدعاء لهم بالرحمة والمغفرة وقراءة الفاتحة على أرواحهم الطاهرة",
+        deceased: [
+          "عبد الفتاح صبحي محمد يوسف العرضي",
+          "خيرية عبد الله عبد المعز شرف الدين",
+          "يسري عبد اللطيف محمد شرف الدين",
+          "سميرة مصلحي شاهين"
+        ],
+        photos: [],
+        tasbih: [],
+        prayers: [
+          "اللهم اغفر لهم وارحمهم، وعافهم واعف عنهم، وأكرم نزلهم، ووسع مدخلهم، واغسلهم بالماء والثلج والبرد، ونقهم من الخطايا كما ينقى الثوب الأبيض من الدنس.",
+          "اللهم اجعل قبورهم روضة من رياض الجنة، ولا تجعلها حفرة من حفر النار، اللهم آنس وحشتهم، وارحم غربتهم، وأنر قبورهم بنورك يا أرحم الراحمين.",
+          "اللهم أبدلهم داراً خيراً من دارهم، وأهلاً خيراً من أهلهم، وأدخلهم الجنة بغير حساب ولا سابقة عذاب، واجعل ما أصابهم رفعة في درجاتهم."
+        ]
+      }
+    };
+    /*__CONFIG_END__*/
+
+    const STORAGE_KEY = "yousrykhalid_lord_config_v2";
+    const VISITOR_THEME_KEY = "yousrykhalid_visitor_theme_mode";
+    let appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let tasbihCounter = 0;
+    let typewriterTimer = null;
+
+    // Initialize Application
+    window.addEventListener("DOMContentLoaded", () => {
+      loadConfig();
+      applyConfigToDOM();
+      startContinuousTypewriter();
+      openCurtainSmoothly();
+      checkAdminHash();
+      renderQRs();
+      initParallax();
+    });
+
+    // Listen to URL hash changes (#admin or #أدمن)
+    window.addEventListener("hashchange", () => {
+      checkAdminHash();
+    });
+
+    /**
+     * Load configuration priority
+     */
+    function loadConfig() {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sharedData = urlParams.get("c");
+        if (sharedData) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(sharedData))));
+          appConfig = mergeDeep(JSON.parse(JSON.stringify(DEFAULT_CONFIG)), decoded);
+        } else {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            appConfig = mergeDeep(JSON.parse(JSON.stringify(DEFAULT_CONFIG)), parsed);
+          }
+        }
+
+        // قناة الواتساب اتشالت نهائيًا (حتى لو كانت متخزنة في المتصفح من نسخة قديمة)
+        appConfig.links = (appConfig.links || []).filter((l) => {
+          const u = String((l && l.url) || "").toLowerCase();
+          return l && l.id !== "wa-channel" && u.indexOf("whatsapp.com/channel") === -1;
+        });
+
+        // عدّاد التسبيح لكل متوفي: نتأكد إنه مصفوفة أرقام
+        if (!appConfig.memorial) appConfig.memorial = {};
+        if (!Array.isArray(appConfig.memorial.tasbih)) appConfig.memorial.tasbih = [];
+        appConfig.memorial.tasbih = appConfig.memorial.tasbih.map((v) => {
+          const n = parseInt(v, 10);
+          return isNaN(n) || n < 0 ? 0 : n;
+        });
+
+        // Check if visitor toggled Light/Dark mode previously
+        const visitorMode = localStorage.getItem(VISITOR_THEME_KEY);
+        if (visitorMode === "light" || visitorMode === "dark") {
+          appConfig.theme.mode = visitorMode;
+        }
+      } catch (err) {
+        console.warn("Could not parse saved config, using default:", err);
+      }
+    }
+
+    function mergeDeep(target, source) {
+      for (const key in source) {
+        if (source[key] && typeof source[key] === "object" && !Array.isArray(source[key])) {
+          if (!target[key]) target[key] = {};
+          mergeDeep(target[key], source[key]);
+        } else {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    }
+
+    /**
+     * Visitor Dark / Light Mode Toggle (Top Header Button)
+     */
+    function toggleVisitorTheme() {
+      const nextMode = appConfig.theme.mode === "dark" ? "light" : "dark";
+      appConfig.theme.mode = nextMode;
+      localStorage.setItem(VISITOR_THEME_KEY, nextMode);
+      applyThemeMode(nextMode);
+    }
+
+    function applyThemeMode(mode) {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById("theme-toggle-icon");
+      if (mode === "light") {
+        htmlEl.setAttribute("data-theme", "light");
+        if (iconEl) iconEl.className = "fa-regular fa-sun text-base";
+      } else {
+        htmlEl.setAttribute("data-theme", "dark");
+        if (iconEl) iconEl.className = "fa-regular fa-moon text-base";
+      }
+    }
+
+    /**
+     * Continuous Typewriter Animation for Yousrykhalid
+     */
+    function startContinuousTypewriter() {
+      if (typewriterTimer) clearTimeout(typewriterTimer);
+
+      const targetEl = document.getElementById("typewriter-en-name");
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function tick() {
+        const fullText = appConfig.profile.enName || "Yousrykhalid";
+
+        if (!isDeleting) {
+          charIndex++;
+          targetEl.textContent = fullText.substring(0, charIndex);
+
+          if (charIndex >= fullText.length) {
+            isDeleting = true;
+            typewriterTimer = setTimeout(tick, 1800); // Pause when full name is written
+            return;
+          }
+          typewriterTimer = setTimeout(tick, 110);
+        } else {
+          charIndex--;
+          targetEl.textContent = fullText.substring(0, charIndex) || "\u00A0";
+
+          if (charIndex <= 0) {
+            isDeleting = false;
+            typewriterTimer = setTimeout(tick, 450); // Brief pause before typing again
+            return;
+          }
+          typewriterTimer = setTimeout(tick, 65);
+        }
+      }
+
+      tick();
+    }
+
+    /**
+     * Apply all colors, image dimensions, texts, links, and memorial items to the page
+     */
+    function applyConfigToDOM() {
+      const root = document.documentElement;
+      const { theme, profile, links, memorial } = appConfig;
+      const tx = Object.assign({}, DEFAULT_CONFIG.texts, appConfig.texts || {});
+
+      // 1. Apply Dark/Light Mode & Accent Colors
+      applyThemeMode(theme.mode || "dark");
+      root.style.setProperty("--primary-color", theme.primaryColor);
+      root.style.setProperty("--secondary-color", theme.secondaryColor);
+
+      // 2. Image Controls
+      root.style.setProperty("--img-width", profile.imgWidth + "px");
+      root.style.setProperty("--img-height", profile.imgHeight + "px");
+      root.style.setProperty("--img-radius", profile.imgRadius + "%");
+      root.style.setProperty("--img-scale", profile.imgScale);
+      root.style.setProperty("--img-pos-x", profile.imgPosX + "%");
+      root.style.setProperty("--img-pos-y", profile.imgPosY + "%");
+
+      // 3. Profile & Curtain Texts
+      document.title = `${profile.enName} | ${profile.arName}`;
+      document.getElementById("curtain-en-name").textContent = profile.enName;
+      document.getElementById("curtain-ar-name").textContent = profile.arName;
+
+      document.getElementById("profile-ar-name").textContent = profile.arName;
+      document.getElementById("profile-bio").textContent = profile.bio;
+      document.getElementById("profile-avatar").src = profile.avatarUrl;
+      document.getElementById("footer-author-link").href = profile.footerUrl;
+
+      // 4. Render Social Links
+      const linksContainer = document.getElementById("links-container");
+      linksContainer.innerHTML = "";
+
+      links.forEach((item, idx) => {
+        if (!item.visible) return;
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "social-card link-card w-full p-3.5 sm:p-4 rounded-2xl flex items-center justify-between group block" + (idx % 2 === 1 ? " beam-rev" : "");
+        a.style.setProperty("--beam-color", item.color || "var(--primary-color)");
+        a.style.setProperty("--beam-dur", (3.8 + (idx % 5) * 0.42).toFixed(2) + "s");
+        a.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-xl shrink-0 transition-transform duration-300 group-hover:scale-110" style="background-color: rgba(16, 185, 129, 0.08); color: ${item.color || 'var(--primary-color)'}; border: 1px solid var(--border-color);">
+              <i class="${item.icon}"></i>
+            </div>
+            <div class="min-w-0 text-right">
+              <div class="font-extrabold text-sm sm:text-base truncate">${escapeHTML(item.title)}</div>
+              <div class="text-xs truncate opacity-80 font-en" dir="ltr" style="color: var(--muted-text);">${escapeHTML(item.subtitle || item.url)}</div>
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all group-hover:-translate-x-1" style="background: rgba(16, 185, 129, 0.08);">
+            <i class="fa-solid fa-chevron-left text-xs opacity-80"></i>
+          </div>
+          <span class="beam beam-top" aria-hidden="true"></span>
+          <span class="beam beam-bottom" aria-hidden="true"></span>
+        `;
+        linksContainer.appendChild(a);
+      });
+
+      // 5. Render Memorial CTA & Page Content
+      document.getElementById("memorial-btn-title").textContent = memorial.btnTitle;
+      document.getElementById("memorial-btn-subtitle").textContent = memorial.btnSubtitle;
+      document.getElementById("memorial-page-title").textContent = memorial.pageTitle;
+      document.getElementById("memorial-page-desc").textContent = memorial.pageDesc;
+
+      // نصوص ثابتة قابلة للتعديل من لوحة التحكم
+      (function applyTexts() {
+        const setTxt = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = value == null ? "" : String(value);
+        };
+        setTxt("brand-name", tx.brandName);
+        setTxt("txt-footer-copy", tx.footerCopyright);
+        setTxt("txt-footer-credit", tx.footerCredit);
+        setTxt("footer-author-link", tx.footerAuthor);
+        setTxt("txt-share", tx.shareLabel);
+        setTxt("txt-qr-title-main", tx.qrTitle);
+        setTxt("txt-qr-sub-main", tx.qrSubtitle);
+        setTxt("txt-qr-btn-main", tx.qrDownload);
+        setTxt("txt-qr-title-mem", tx.qrTitle);
+        setTxt("txt-qr-sub-mem", tx.qrSubtitle);
+        setTxt("txt-qr-btn-mem", tx.qrDownload);
+        setTxt("txt-mem-back", tx.memBack);
+        setTxt("txt-mem-badge", tx.memBadge);
+        setTxt("txt-mem-list", tx.memListTitle);
+        setTxt("txt-mem-counter", tx.memCounterTitle);
+        setTxt("tasbih-phrase", tx.memTasbihPhrase);
+        setTxt("txt-tasbih-btn", tx.memTasbihButton);
+        const verseEl = document.getElementById("txt-mem-verse");
+        if (verseEl) verseEl.textContent = "﴿ " + (tx.memVerse || "") + " ﴾";
+        const resetBtn = document.getElementById("btn-tasbih-reset");
+        if (resetBtn) resetBtn.setAttribute("title", tx.tasbihResetTitle || "");
+      })();
+
+      const deceasedContainer = document.getElementById("deceased-list-container");
+      deceasedContainer.innerHTML = "";
+      const memorialPhotos = memorial.photos || [];
+      memorial.deceased.forEach((personName, idx) => {
+        const ph = memorialPhotos[idx];
+        const card = document.createElement("div");
+        card.className = "social-card dc-card p-4 rounded-2xl";
+        card.setAttribute("data-dc-idx", String(idx));
+        card.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <div class="deceased-avatar w-12 h-12 rounded-full flex items-center justify-center font-extrabold text-sm shrink-0" style="background: rgba(16, 185, 129, 0.14); color: var(--primary-color); border: 1px solid rgba(16, 185, 129, 0.3);">
+              ${(ph && ph.src)
+                ? `<img src="${ph.src}" alt="" class="deceased-avatar-img" style="object-position:${ph.x ?? 50}% ${ph.y ?? 50}%;transform:scale(${ph.scale || 1})">`
+                : (idx + 1)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-extrabold text-sm sm:text-base leading-snug">${escapeHTML(personName)}</div>
+              <div class="text-xs mt-0.5" style="color: var(--muted-text);">${escapeHTML(tx.memPersonLine || "")}</div>
+            </div>
+            <i class="fa-solid fa-dove dc-dove text-sm opacity-75" style="color: var(--primary-color);"></i>
+          </div>
+          <div class="dc-foot">
+            <button type="button" class="dc-btn" aria-label="تسبيح لهذا المتوفي"
+              onpointerdown="dcPressStart(${idx}, event)"
+              onpointerup="dcPressEnd()"
+              onpointerleave="dcPressEnd()"
+              onpointercancel="dcPressEnd()"
+              oncontextmenu="return false"
+              onclick="incrementDeceasedTasbih(${idx})">
+              <i class="fa-solid fa-hands-praying"></i><span>${escapeHTML(tx.personTasbihButton || "")}</span>
+            </button>
+            <div class="dc-track"><span class="dc-fill"></span></div>
+            <span class="dc-count">${deceasedTasbihCount(idx)}</span>
+          </div>
+        `;
+        deceasedContainer.appendChild(card);
+        paintDeceasedTasbih(idx);
+      });
+
+      const prayersContainer = document.getElementById("prayers-container");
+      prayersContainer.innerHTML = "";
+      memorial.prayers.forEach((prayerText) => {
+        const pCard = document.createElement("div");
+        pCard.className = "social-card p-4 sm:p-5 rounded-2xl border-r-4";
+        pCard.style.borderRightColor = "var(--primary-color)";
+        pCard.innerHTML = `
+          <p class="font-quran text-lg sm:text-xl leading-loose text-justify">${escapeHTML(prayerText)}</p>
+        `;
+        prayersContainer.appendChild(pCard);
+      });
+    }
+
+    /**
+     * Initial Curtain Reveal on Page Load
+     */
+    function openCurtainSmoothly() {
+      const curtain = document.getElementById("intro-curtain");
+      document.getElementById("curtain-icon").className = "fa-solid fa-crown";
+      document.getElementById("curtain-en-name").textContent = appConfig.profile.enName;
+      document.getElementById("curtain-ar-name").textContent = appConfig.profile.arName;
+
+      curtain.classList.remove("open");
+      curtain.style.display = "flex";
+      curtain.style.pointerEvents = "all";
+
+      setTimeout(() => {
+        curtain.classList.add("open");
+        curtain.style.pointerEvents = "none";
+        setTimeout(() => {
+          curtain.style.display = "none";
+        }, 1200);
+      }, 1250);
+    }
+
+    /**
+     * Navigate between Main Page and Memorial Page WITH Curtain Close & Open Effect
+     */
+    function navigateWithCurtain(targetView) {
+      const curtain = document.getElementById("intro-curtain");
+      const iconEl = document.getElementById("curtain-icon");
+      const enEl = document.getElementById("curtain-en-name");
+      const arEl = document.getElementById("curtain-ar-name");
+
+      if (targetView === "memorial") {
+        iconEl.className = "fa-solid fa-hands-praying";
+        enEl.textContent = "صدقة جارية";
+        arEl.textContent = "دعاء للمتوفين 🤍";
+      } else {
+        iconEl.className = "fa-solid fa-crown";
+        enEl.textContent = appConfig.profile.enName;
+        arEl.textContent = appConfig.profile.arName;
+      }
+
+      // Close curtain smoothly
+      curtain.style.display = "flex";
+      curtain.style.pointerEvents = "all";
+      // Force reflow so transition triggers cleanly
+      void curtain.offsetWidth;
+      curtain.classList.remove("open");
+
+      // Once closed, switch view underneath and reopen curtain
+      setTimeout(() => {
+        switchView(targetView);
+
+        setTimeout(() => {
+          curtain.classList.add("open");
+          curtain.style.pointerEvents = "none";
+          setTimeout(() => {
+            curtain.style.display = "none";
+          }, 1200);
+        }, 450);
+      }, 1150);
+    }
+
+    /**
+     * Switch between Main Links View and Deceased Memorial View
+     */
+    function switchView(viewName) {
+      const mainView = document.getElementById("view-main");
+      const memorialView = document.getElementById("view-memorial");
+
+      if (viewName === "memorial") {
+        mainView.classList.add("view-hidden");
+        memorialView.classList.remove("view-hidden");
+      } else {
+        memorialView.classList.add("view-hidden");
+        mainView.classList.remove("view-hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    /**
+     * Interactive Tasbih Counter on Memorial Page
+     */
+    function incrementTasbih() {
+      tasbihCounter++;
+      document.getElementById("tasbih-count").textContent = tasbihCounter;
+      if (navigator.vibrate) navigator.vibrate(25);
+    }
+
+    function resetTasbih() {
+      tasbihCounter = 0;
+      document.getElementById("tasbih-count").textContent = "0";
+      showToast("تم تصفير العداد");
+    }
+
+    /* ================= عدّاد تسبيح لكل متوفي ================= */
+    let dcSaveTimer = null;
+    let dcPressTimer = null;
+    let dcLastResetAt = 0;
+
+    function deceasedTasbihCount(idx) {
+      const arr = (appConfig.memorial && appConfig.memorial.tasbih) || [];
+      const n = parseInt(arr[idx], 10);
+      return isNaN(n) || n < 0 ? 0 : n;
+    }
+
+    function incrementDeceasedTasbih(idx) {
+      // لو لسه صفّرنا بالضغط المطوّل، منعدّش الضغطة اللي بعدها
+      if (Date.now() - dcLastResetAt < 700) return;
+
+      if (!appConfig.memorial) appConfig.memorial = {};
+      if (!Array.isArray(appConfig.memorial.tasbih)) appConfig.memorial.tasbih = [];
+      while (appConfig.memorial.tasbih.length <= idx) appConfig.memorial.tasbih.push(0);
+      appConfig.memorial.tasbih[idx] = deceasedTasbihCount(idx) + 1;
+
+      paintDeceasedTasbih(idx);
+      if (navigator.vibrate) navigator.vibrate(10);
+
+      clearTimeout(dcSaveTimer);
+      dcSaveTimer = setTimeout(() => saveToLocalStorage(false), 400);
+    }
+
+    function dcPressStart(idx, ev) {
+      if (ev && ev.pointerType === "mouse" && ev.button !== 0) return;
+      clearTimeout(dcPressTimer);
+      dcPressTimer = setTimeout(() => {
+        dcPressTimer = null;
+        dcLastResetAt = Date.now();
+        resetDeceasedTasbih(idx);
+      }, 700);
+    }
+
+    function dcPressEnd() {
+      if (dcPressTimer) {
+        clearTimeout(dcPressTimer);
+        dcPressTimer = null;
+      }
+    }
+
+    function resetDeceasedTasbih(idx) {
+      if (!appConfig.memorial) appConfig.memorial = {};
+      if (!Array.isArray(appConfig.memorial.tasbih)) appConfig.memorial.tasbih = [];
+      while (appConfig.memorial.tasbih.length <= idx) appConfig.memorial.tasbih.push(0);
+      appConfig.memorial.tasbih[idx] = 0;
+      paintDeceasedTasbih(idx);
+      if (navigator.vibrate) navigator.vibrate([10, 40, 10]);
+      clearTimeout(dcSaveTimer);
+      saveToLocalStorage(false);
+      const name = (appConfig.memorial.deceased || [])[idx] || "";
+      showToast("تم تصفير عدّاد " + name);
+    }
+
+    function paintDeceasedTasbih(idx) {
+      const card = document.querySelector('[data-dc-idx="' + idx + '"]');
+      if (!card) return;
+      const n = deceasedTasbihCount(idx);
+      const pct = n > 0 && n % 100 === 0 ? 100 : n % 100;
+      const t = pct / 100;
+      const fill = card.querySelector(".dc-fill");
+      const cnt = card.querySelector(".dc-count");
+      if (fill) fill.style.width = pct + "%";
+      if (cnt) cnt.textContent = String(n);
+      card.style.borderColor = "rgba(16, 185, 129, " + (0.22 + 0.6 * t).toFixed(3) + ")";
+      card.style.boxShadow =
+        "0 0 " + (8 + 26 * t).toFixed(0) + "px -8px rgba(16, 185, 129, " + (0.22 + 0.6 * t).toFixed(3) + ")" +
+        ", inset 0 0 " + (12 + 22 * t).toFixed(0) + "px -14px rgba(16, 185, 129, " + (0.18 + 0.5 * t).toFixed(3) + ")";
+      const av = card.querySelector(".deceased-avatar");
+      if (av) {
+        av.style.boxShadow =
+          "0 0 0 " + (t > 0 ? 2 : 1) + "px rgba(16, 185, 129, " + (0.26 + 0.6 * t).toFixed(3) + ")" +
+          ", 0 0 " + (10 + 20 * t).toFixed(0) + "px -4px rgba(16, 185, 129, " + (0.18 + 0.5 * t).toFixed(3) + ")";
+      }
+    }
+
+    /* ================= مشاركة الصفحة ================= */
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(fallbackCopy(text)));
+        } else {
+          resolve(fallbackCopy(text));
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const helper = document.getElementById("clipboard-helper");
+        if (!helper) return false;
+        helper.value = text;
+        helper.select();
+        const ok = document.execCommand("copy");
+        return !!ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function sharePage() {
+      const url = window.location.origin + window.location.pathname;
+      const payload = {
+        title: "Yousrykhalid — اللورد ☝",
+        text: "صفحة Yousrykhalid الرسمية",
+        url: url
+      };
+      if (navigator.share) {
+        navigator.share(payload).catch(() => {});
+        return;
+      }
+      copyTextToClipboard(url).then((ok) => {
+        showToast(ok ? "اتنسخ ✓" : "تعذر النسخ، انسخ اللينك من شريط العنوان");
+      });
+    }
+
+    /* ================= كود QR للصفحة ================= */
+    function pageUrlForQR() {
+      const loc = window.location;
+      if (loc.protocol === "http:" || loc.protocol === "https:") {
+        return loc.origin + loc.pathname;
+      }
+      return String((appConfig.profile && appConfig.profile.pageUrl) || "").trim();
+    }
+
+    function drawQRToCanvas(canvas, url) {
+      const q = QR.encode(url);
+      if (!q) return false;
+      const quiet = 4;
+      const total = q.size + quiet * 2;
+      const scale = Math.max(1, Math.floor(canvas.width / total));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0b0f0e";
+      const offset = Math.floor((canvas.width - total * scale) / 2);
+      for (let y = 0; y < q.size; y++) {
+        for (let x = 0; x < q.size; x++) {
+          if (q.modules[y][x]) {
+            ctx.fillRect(offset + (x + quiet) * scale, offset + (y + quiet) * scale, scale, scale);
+          }
+        }
+      }
+      return true;
+    }
+
+    let qrRenderTimer = null;
+    function scheduleQRRender() {
+      clearTimeout(qrRenderTimer);
+      qrRenderTimer = setTimeout(renderQRs, 220);
+    }
+
+    function renderQRs() {
+      const url = pageUrlForQR();
+      ["main", "mem"].forEach(function (key) {
+        const canvas = document.getElementById("qr-canvas-" + key);
+        const note = document.getElementById("qr-note-" + key);
+        if (!canvas) return;
+        const box = canvas.parentNode;
+        if (!url) {
+          if (box) box.style.display = "none";
+          if (note) note.textContent = "اكتب «لينك الصفحة» في لوحة التحكم (تبويب البيانات) وهيظهر الكود هنا.";
+          return;
+        }
+        const ok = drawQRToCanvas(canvas, url);
+        if (box) box.style.display = ok ? "" : "none";
+        if (note) note.textContent = ok ? "" : "اللينك طويل جدًا على الكود، قصّره شوية.";
+      });
+    }
+
+    function downloadQR() {
+      const url = pageUrlForQR();
+      if (!url) {
+        showToast("اكتب لينك الصفحة من لوحة التحكم الأول");
+        return;
+      }
+      const q = QR.encode(url);
+      if (!q) {
+        showToast("اللينك طويل جدًا على الكود");
+        return;
+      }
+      const quiet = 4;
+      const mod = 18;
+      const codeSize = (q.size + quiet * 2) * mod;
+      const footer = 104;
+      const c = document.createElement("canvas");
+      c.width = codeSize;
+      c.height = codeSize + footer;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#0b0f0e";
+      for (let y = 0; y < q.size; y++) {
+        for (let x = 0; x < q.size; x++) {
+          if (q.modules[y][x]) ctx.fillRect((x + quiet) * mod, (y + quiet) * mod, mod, mod);
+        }
+      }
+      const en = (appConfig.profile && appConfig.profile.enName) || "Yousrykhalid";
+      const ar = (appConfig.profile && appConfig.profile.arName) || "";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0b0f0e";
+      ctx.font = "bold 30px system-ui, -apple-system, Segoe UI, sans-serif";
+      ctx.fillText(ar ? en + " • " + ar : en, codeSize / 2, codeSize + 42);
+      ctx.font = "18px system-ui, -apple-system, Segoe UI, sans-serif";
+      ctx.fillStyle = "#6b7280";
+      ctx.fillText(url.replace(/^https?:\/\//, ""), codeSize / 2, codeSize + 74);
+      const dataUrl = c.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = "yousry-qr.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("تم تنزيل صورة الـQR");
+    }
+
+    /* ================= بارالاكس خفيف جدًا ================= */
+    function initParallax() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) return;
+      const bg = document.querySelector(".ambient-bg");
+      if (!bg) return;
+
+      let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+      function apply() {
+        bg.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
+      }
+      function step() {
+        cx += (tx - cx) * 0.35;
+        cy += (ty - cy) * 0.35;
+        apply();
+      }
+      function tick() {
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        apply();
+        if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          raf = null;
+        }
+      }
+      function kick() {
+        step();
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+
+      let gotOrientation = false;
+      window.addEventListener("deviceorientation", function (e) {
+        if (e.gamma == null && e.beta == null) return;
+        gotOrientation = true;
+        const g = Math.max(-1, Math.min(1, (e.gamma || 0) / 45));
+        const b = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 45));
+        tx = g * 9;
+        ty = b * 9;
+        kick();
+      }, true);
+
+      window.addEventListener("scroll", function () {
+        if (gotOrientation) return;
+        ty = Math.min(window.scrollY * 0.05, 20);
+        kick();
+      }, { passive: true });
+    }
+
+    /**
+     * Hash-based Admin Detection (#admin or #أدمن)
+     */
+    function checkAdminHash() {
+      const rawHash = decodeURIComponent(window.location.hash || "").toLowerCase().trim();
+      const isAdmin = rawHash === "#admin" || rawHash === "#أدمن" || rawHash === "#ادمن";
+      const banner = document.getElementById("admin-banner");
+
+      if (isAdmin) {
+        banner.classList.remove("hidden");
+        populateAdminInputs();
+        openAdminDrawer();
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function openAdminDrawer() {
+      populateAdminInputs();
+      document.getElementById("admin-modal").classList.remove("hidden");
+    }
+
+    function closeAdminDrawer() {
+      document.getElementById("admin-modal").classList.add("hidden");
+    }
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll(".admin-tab-content").forEach(el => el.classList.add("hidden"));
+      document.getElementById("admin-tab-" + tabId).classList.remove("hidden");
+
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        btn.classList.remove("bg-white/10", "text-emerald-400", "border-b-2", "border-emerald-400");
+        btn.classList.add("text-slate-400");
+      });
+
+      const activeBtn = document.getElementById("tab-btn-" + tabId);
+      activeBtn.classList.remove("text-slate-400");
+      activeBtn.classList.add("bg-white/10", "text-emerald-400", "border-b-2", "border-emerald-400");
+    }
+
+    /**
+     * Populate Admin Inputs with Current State
+     */
+    const TEXT_FIELDS = [
+      ["inp-brand-name", "brandName"],
+      ["inp-footer-copy", "footerCopyright"],
+      ["inp-footer-credit", "footerCredit"],
+      ["inp-footer-author", "footerAuthor"],
+      ["inp-share-label", "shareLabel"],
+      ["inp-mem-back", "memBack"],
+      ["inp-mem-badge", "memBadge"],
+      ["inp-mem-verse", "memVerse"],
+      ["inp-mem-list", "memListTitle"],
+      ["inp-mem-person", "memPersonLine"],
+      ["inp-mem-counter", "memCounterTitle"],
+      ["inp-mem-phrase", "memTasbihPhrase"],
+      ["inp-mem-btn-label", "memTasbihButton"],
+      ["inp-person-btn", "personTasbihButton"],
+      ["inp-reset-title", "tasbihResetTitle"],
+      ["inp-qr-title", "qrTitle"],
+      ["inp-qr-sub", "qrSubtitle"],
+      ["inp-qr-btn", "qrDownload"]
+    ];
+
+    function populateAdminInputs() {
+      const { theme, profile } = appConfig;
+
+      // Mode buttons state
+      updateAdminModeButtons(theme.mode || "dark");
+
+      // Colors
+      document.getElementById("inp-primary-color").value = theme.primaryColor;
+      document.getElementById("val-primary-color").textContent = theme.primaryColor;
+
+      document.getElementById("inp-secondary-color").value = theme.secondaryColor;
+      document.getElementById("val-secondary-color").textContent = theme.secondaryColor;
+
+      // Photo Controls
+      document.getElementById("inp-avatar-url").value = profile.avatarUrl.startsWith("data:") ? "" : profile.avatarUrl;
+      document.getElementById("inp-img-width").value = profile.imgWidth;
+      document.getElementById("lbl-img-width").textContent = profile.imgWidth + "px";
+
+      document.getElementById("inp-img-height").value = profile.imgHeight;
+      document.getElementById("lbl-img-height").textContent = profile.imgHeight + "px";
+
+      document.getElementById("inp-img-radius").value = profile.imgRadius;
+      document.getElementById("lbl-img-radius").textContent = profile.imgRadius + "%";
+
+      document.getElementById("inp-img-scale").value = profile.imgScale;
+      document.getElementById("lbl-img-scale").textContent = profile.imgScale + "x";
+
+      document.getElementById("inp-img-pos-x").value = profile.imgPosX;
+      document.getElementById("lbl-img-pos-x").textContent = profile.imgPosX + "%";
+
+      document.getElementById("inp-img-pos-y").value = profile.imgPosY;
+      document.getElementById("lbl-img-pos-y").textContent = profile.imgPosY + "%";
+
+      // Profile Texts
+      document.getElementById("inp-en-name").value = profile.enName;
+      document.getElementById("inp-ar-name").value = profile.arName;
+      document.getElementById("inp-bio").value = profile.bio;
+      document.getElementById("inp-footer-url").value = profile.footerUrl;
+      document.getElementById("inp-page-url").value = profile.pageUrl || "";
+
+      // النصوص
+      const txValues = Object.assign({}, DEFAULT_CONFIG.texts, appConfig.texts || {});
+      TEXT_FIELDS.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.value = txValues[pair[1]] || "";
+      });
+
+      // Render Dynamic Lists in Admin
+      renderAdminLinksList();
+      renderAdminMemorialLists();
+    }
+
+    function updateAdminModeButtons(mode) {
+      const darkBtn = document.getElementById("btn-mode-dark");
+      const lightBtn = document.getElementById("btn-mode-light");
+      if (!darkBtn || !lightBtn) return;
+
+      if (mode === "dark") {
+        darkBtn.className = "p-3 rounded-xl border border-emerald-400 bg-emerald-500/15 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer";
+        lightBtn.className = "p-3 rounded-xl border border-white/10 bg-white/5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer";
+      } else {
+        lightBtn.className = "p-3 rounded-xl border border-emerald-400 bg-emerald-500/15 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer";
+        darkBtn.className = "p-3 rounded-xl border border-white/10 bg-white/5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer";
+      }
+    }
+
+    function setDefaultThemeMode(mode) {
+      appConfig.theme.mode = mode;
+      localStorage.setItem(VISITOR_THEME_KEY, mode);
+      updateAdminModeButtons(mode);
+      applyConfigToDOM();
+      showToast(mode === "dark" ? "تم اختيار الوضع الليلي كوضع افتراضي" : "تم اختيار الوضع النهاري كوضع افتراضي");
+    }
+
+    /**
+     * Live Update Config as Admin Adjusts Sliders/Inputs
+     */
+    let cfgSaveTimer = null;
+
+    function updateConfigFromUI() {
+      appConfig.theme.primaryColor = document.getElementById("inp-primary-color").value;
+      appConfig.theme.secondaryColor = document.getElementById("inp-secondary-color").value;
+
+      document.getElementById("val-primary-color").textContent = appConfig.theme.primaryColor;
+      document.getElementById("val-secondary-color").textContent = appConfig.theme.secondaryColor;
+
+      const urlVal = document.getElementById("inp-avatar-url").value.trim();
+      if (urlVal) {
+        appConfig.profile.avatarUrl = urlVal;
+      }
+
+      appConfig.profile.imgWidth = parseInt(document.getElementById("inp-img-width").value, 10);
+      appConfig.profile.imgHeight = parseInt(document.getElementById("inp-img-height").value, 10);
+      appConfig.profile.imgRadius = parseInt(document.getElementById("inp-img-radius").value, 10);
+      appConfig.profile.imgScale = parseFloat(document.getElementById("inp-img-scale").value);
+      appConfig.profile.imgPosX = parseInt(document.getElementById("inp-img-pos-x").value, 10);
+      appConfig.profile.imgPosY = parseInt(document.getElementById("inp-img-pos-y").value, 10);
+
+      document.getElementById("lbl-img-width").textContent = appConfig.profile.imgWidth + "px";
+      document.getElementById("lbl-img-height").textContent = appConfig.profile.imgHeight + "px";
+      document.getElementById("lbl-img-radius").textContent = appConfig.profile.imgRadius + "%";
+      document.getElementById("lbl-img-scale").textContent = appConfig.profile.imgScale + "x";
+      document.getElementById("lbl-img-pos-x").textContent = appConfig.profile.imgPosX + "%";
+      document.getElementById("lbl-img-pos-y").textContent = appConfig.profile.imgPosY + "%";
+
+      appConfig.profile.enName = document.getElementById("inp-en-name").value;
+      appConfig.profile.arName = document.getElementById("inp-ar-name").value;
+      appConfig.profile.bio = document.getElementById("inp-bio").value;
+      appConfig.profile.footerUrl = document.getElementById("inp-footer-url").value;
+      appConfig.profile.pageUrl = document.getElementById("inp-page-url").value.trim();
+
+      if (!appConfig.texts) appConfig.texts = {};
+      TEXT_FIELDS.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) appConfig.texts[pair[1]] = el.value;
+      });
+
+      applyConfigToDOM();
+      scheduleQRRender();
+
+      clearTimeout(cfgSaveTimer);
+      cfgSaveTimer = setTimeout(() => saveToLocalStorage(false), 600);
+    }
+
+    function applyPresetTheme(primary, secondary, _bg, mode) {
+      appConfig.theme.primaryColor = primary;
+      appConfig.theme.secondaryColor = secondary;
+      appConfig.theme.mode = mode;
+      localStorage.setItem(VISITOR_THEME_KEY, mode);
+      populateAdminInputs();
+      applyConfigToDOM();
+      showToast("تم تطبيق قالب الألوان");
+    }
+
+    /**
+     * Compress any picked image to a data URL (no upload anywhere)
+     */
+    function compressImage(file, maxDim, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * Photo editor: pick, zoom and drag a photo inside the circle, then apply.
+     */
+    let editorState = null;
+
+    function openPhotoEditor(target, idx) {
+      let src = "", scale = 1, x = 50, y = 50;
+      if (target === "profile") {
+        src = appConfig.profile.avatarUrl || "";
+        scale = appConfig.profile.imgScale || 1;
+        x = appConfig.profile.imgPosX;
+        y = appConfig.profile.imgPosY;
+      } else {
+        const ph = (appConfig.memorial.photos || [])[idx];
+        if (ph) { src = ph.src || ""; scale = ph.scale || 1; x = (ph.x ?? 50); y = (ph.y ?? 50); }
+      }
+      if (src.indexOf("placehold.co") !== -1) src = "";
+      editorState = { target: target, idx: idx, src: src, scale: scale, x: x, y: y };
+      document.getElementById("photo-editor-title").textContent =
+        target === "profile" ? "تعديل صورتك الشخصية" : "تعديل صورة المتوفى";
+      document.getElementById("photo-editor").classList.remove("hidden");
+      editorRender();
+    }
+
+    function editorRender() {
+      if (!editorState) return;
+      const img = document.getElementById("photo-editor-img");
+      img.src = editorState.src || "";
+      img.style.display = editorState.src ? "block" : "none";
+      img.style.objectPosition = editorState.x + "% " + editorState.y + "%";
+      img.style.transform = "scale(" + editorState.scale + ")";
+      document.getElementById("photo-editor-zoom").value = editorState.scale;
+    }
+
+    function editorSetZoom(v) {
+      if (!editorState) return;
+      editorState.scale = parseFloat(v);
+      editorRender();
+    }
+
+    function editorPickFile(event) {
+      const file = event.target.files[0];
+      if (!file || !editorState) return;
+      compressImage(file, 800, 0.88, function(dataUrl) {
+        editorState.src = dataUrl;
+        editorState.scale = 1;
+        editorState.x = 50;
+        editorState.y = 50;
+        editorRender();
+      });
+      event.target.value = "";
+    }
+
+    function editorApply() {
+      if (!editorState || !editorState.src) { showToast("اختار صورة الأول"); return; }
+      if (editorState.target === "profile") {
+        appConfig.profile.avatarUrl = editorState.src;
+        appConfig.profile.imgScale = editorState.scale;
+        appConfig.profile.imgPosX = Math.round(editorState.x);
+        appConfig.profile.imgPosY = Math.round(editorState.y);
+      } else {
+        if (!Array.isArray(appConfig.memorial.photos)) appConfig.memorial.photos = [];
+        while (appConfig.memorial.photos.length < appConfig.memorial.deceased.length) appConfig.memorial.photos.push(null);
+        appConfig.memorial.photos[editorState.idx] = {
+          src: editorState.src,
+          scale: editorState.scale,
+          x: editorState.x,
+          y: editorState.y
+        };
+      }
+      saveToLocalStorage();
+      populateAdminInputs();
+      applyConfigToDOM();
+      closePhotoEditor();
+      showToast("تم حفظ الصورة ✅");
+    }
+
+    function closePhotoEditor() {
+      document.getElementById("photo-editor").classList.add("hidden");
+      editorState = null;
+    }
+
+    (function bindPhotoEditorDrag() {
+      const stage = document.getElementById("photo-editor-stage");
+      if (!stage) return;
+      let dragging = false, lastX = 0, lastY = 0;
+      function start(e) {
+        if (!editorState || !editorState.src) return;
+        dragging = true;
+        const p = e.touches ? e.touches[0] : e;
+        lastX = p.clientX; lastY = p.clientY;
+        if (e.cancelable) e.preventDefault();
+      }
+      function move(e) {
+        if (!dragging || !editorState) return;
+        const p = e.touches ? e.touches[0] : e;
+        const r = stage.getBoundingClientRect();
+        const dx = ((p.clientX - lastX) / r.width) * 100;
+        const dy = ((p.clientY - lastY) / r.height) * 100;
+        lastX = p.clientX; lastY = p.clientY;
+        editorState.x = Math.max(0, Math.min(100, editorState.x - dx));
+        editorState.y = Math.max(0, Math.min(100, editorState.y - dy));
+        editorRender();
+        if (e.cancelable) e.preventDefault();
+      }
+      function end() { dragging = false; }
+      stage.addEventListener("mousedown", start);
+      window.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      stage.addEventListener("touchstart", start, { passive: false });
+      window.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", end);
+      stage.addEventListener("wheel", function(e) {
+        if (!editorState || !editorState.src) return;
+        e.preventDefault();
+        editorState.scale = Math.max(1, Math.min(3, editorState.scale - e.deltaY * 0.0015));
+        editorRender();
+      }, { passive: false });
+    })();
+
+    /**
+     * Handle Local Image Upload & Compress to Data URL
+     */
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImage(file, 800, 0.88, function(dataUrl) {
+        openPhotoEditor("profile");
+        editorState.src = dataUrl;
+        editorState.scale = 1;
+        editorState.x = 50;
+        editorState.y = 50;
+        editorRender();
+      });
+      event.target.value = "";
+    }
+
+    function resetImageSettings() {
+      appConfig.profile.imgWidth = 145;
+      appConfig.profile.imgHeight = 145;
+      appConfig.profile.imgRadius = 50;
+      appConfig.profile.imgScale = 1;
+      appConfig.profile.imgPosX = 50;
+      appConfig.profile.imgPosY = 50;
+      populateAdminInputs();
+      applyConfigToDOM();
+      showToast("تمت إعادة ضبط أبعاد وموضع الصورة");
+    }
+
+    /**
+     * Admin Links CRUD
+     */
+    function renderAdminLinksList() {
+      const container = document.getElementById("admin-links-list");
+      container.innerHTML = "";
+
+      appConfig.links.forEach((link, index) => {
+        const div = document.createElement("div");
+        div.className = "p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5";
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-emerald-400">#${index + 1} ${escapeHTML(link.title)}</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="moveLink(${index}, -1)" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-xs cursor-pointer" title="أعلى"><i class="fa-solid fa-arrow-up"></i></button>
+              <button onclick="moveLink(${index}, 1)" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-xs cursor-pointer" title="أسفل"><i class="fa-solid fa-arrow-down"></i></button>
+              <button onclick="toggleLinkVisibility(${index})" class="w-7 h-7 rounded-lg ${link.visible ? 'bg-emerald-500/20 text-emerald-400' : 'bg-white/5 text-slate-500'} text-xs cursor-pointer" title="إظهار/إخفاء">
+                <i class="fa-solid ${link.visible ? 'fa-eye' : 'fa-eye-slash'}"></i>
+              </button>
+              <button onclick="deleteLink(${index})" class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 text-xs cursor-pointer" title="حذف">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" value="${escapeAttr(link.title)}" oninput="editLinkField(${index}, 'title', this.value)" placeholder="اسم المنصة" class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" />
+            <input type="text" value="${escapeAttr(link.subtitle || '')}" oninput="editLinkField(${index}, 'subtitle', this.value)" placeholder="وصف مختصر" class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" value="${escapeAttr(link.url)}" oninput="editLinkField(${index}, 'url', this.value)" placeholder="الرابط https://..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white font-en" />
+            <input type="text" value="${escapeAttr(link.icon)}" oninput="editLinkField(${index}, 'icon', this.value)" placeholder="أيقونة FontAwesome" class="px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white font-en" />
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function editLinkField(idx, field, val) {
+      appConfig.links[idx][field] = val;
+      applyConfigToDOM();
+    }
+
+    function toggleLinkVisibility(idx) {
+      appConfig.links[idx].visible = !appConfig.links[idx].visible;
+      renderAdminLinksList();
+      applyConfigToDOM();
+    }
+
+    function moveLink(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= appConfig.links.length) return;
+      const temp = appConfig.links[idx];
+      appConfig.links[idx] = appConfig.links[target];
+      appConfig.links[target] = temp;
+      renderAdminLinksList();
+      applyConfigToDOM();
+    }
+
+    function deleteLink(idx) {
+      appConfig.links.splice(idx, 1);
+      renderAdminLinksList();
+      applyConfigToDOM();
+      showToast("تم حذف الرابط");
+    }
+
+    function addNewLink() {
+      appConfig.links.push({
+        id: "custom-" + Date.now(),
+        title: "منصة جديدة",
+        subtitle: "اضغط للتواصل",
+        url: "https://",
+        icon: "fa-solid fa-link",
+        color: "#10b981",
+        visible: true
+      });
+      renderAdminLinksList();
+      applyConfigToDOM();
+      showToast("تمت إضافة رابط جديد");
+    }
+
+    /**
+     * Admin Memorial Page CRUD
+     */
+    function renderAdminMemorialLists() {
+      const dList = document.getElementById("admin-deceased-list");
+      dList.innerHTML = "";
+      appConfig.memorial.deceased.forEach((name, idx) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-2";
+        const ph = (appConfig.memorial.photos || [])[idx];
+        row.innerHTML = `
+          <button onclick="openPhotoEditor('deceased', ${idx})" title="صورة" class="w-9 h-9 rounded-xl overflow-hidden shrink-0 flex items-center justify-center text-[11px] cursor-pointer" style="background: rgba(16,185,129,.14); color: var(--primary-color); border: 1px solid rgba(16,185,129,.3)">
+            ${(ph && ph.src) ? `<img src="${ph.src}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${ph.x ?? 50}% ${ph.y ?? 50}%">` : '<i class="fa-solid fa-camera"></i>'}
+          </button>
+          <input type="text" value="${escapeAttr(name)}" oninput="editDeceased(${idx}, this.value)" class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white" />
+          <button onclick="deleteDeceased(${idx})" class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 text-xs shrink-0 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+        `;
+        dList.appendChild(row);
+      });
+
+      const pList = document.getElementById("admin-prayers-list");
+      pList.innerHTML = "";
+      appConfig.memorial.prayers.forEach((prayer, idx) => {
+        const row = document.createElement("div");
+        row.className = "flex items-start gap-2";
+        row.innerHTML = `
+          <textarea rows="2" oninput="editPrayer(${idx}, this.value)" class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white">${escapeHTML(prayer)}</textarea>
+          <button onclick="deletePrayer(${idx})" class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 text-xs shrink-0 mt-1 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+        `;
+        pList.appendChild(row);
+      });
+    }
+
+    function editDeceased(idx, val) {
+      appConfig.memorial.deceased[idx] = val;
+      applyConfigToDOM();
+    }
+
+    function addNewDeceased() {
+      appConfig.memorial.deceased.push("اسم المتوفى رحمه الله");
+      if (!Array.isArray(appConfig.memorial.photos)) appConfig.memorial.photos = [];
+      appConfig.memorial.photos.push(null);
+      if (!Array.isArray(appConfig.memorial.tasbih)) appConfig.memorial.tasbih = [];
+      appConfig.memorial.tasbih.push(0);
+      renderAdminMemorialLists();
+      applyConfigToDOM();
+      saveToLocalStorage();
+      openPhotoEditor("deceased", appConfig.memorial.deceased.length - 1);
+    }
+
+    function deleteDeceased(idx) {
+      appConfig.memorial.deceased.splice(idx, 1);
+      if (Array.isArray(appConfig.memorial.photos)) appConfig.memorial.photos.splice(idx, 1);
+      if (Array.isArray(appConfig.memorial.tasbih)) appConfig.memorial.tasbih.splice(idx, 1);
+      renderAdminMemorialLists();
+      applyConfigToDOM();
+    }
+
+    function editPrayer(idx, val) {
+      appConfig.memorial.prayers[idx] = val;
+      applyConfigToDOM();
+    }
+
+    function addNewPrayer() {
+      appConfig.memorial.prayers.push("اللهم اغفر لهم وارحمهم وأسكنهم فسيح جناتك.");
+      renderAdminMemorialLists();
+      applyConfigToDOM();
+    }
+
+    function deletePrayer(idx) {
+      appConfig.memorial.prayers.splice(idx, 1);
+      renderAdminMemorialLists();
+      applyConfigToDOM();
+    }
+
+    /**
+     * Save, Export Standalone HTML for All Visitors, & Share Link
+     */
+    function saveToLocalStorage(notify = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+        if (notify) showToast("تم حفظ التعديلات بنجاح!");
+      } catch (e) {
+        showToast("تنبيه: حجم الصورة كبير جداً للتخزين المحلي، استخدم التصدير للرفع");
+      }
+    }
+
+    function exportStandaloneHTML() {
+      closeAdminDrawer();
+      document.getElementById("admin-banner").classList.add("hidden");
+
+      const currentDocHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serializedConfig = JSON.stringify(appConfig, null, 2);
+
+      const updatedHTML = currentDocHTML.replace(
+        /\/\*__CONFIG_START__\*\/[\s\S]*?\/\*__CONFIG_END__\*\//,
+        `/*__CONFIG_START__*/\n    const DEFAULT_CONFIG = ${serializedConfig};\n    /*__CONFIG_END__*/`
+      );
+
+      const blob = new Blob([updatedHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      checkAdminHash();
+      showToast("تم تحميل ملف index.html الجاهز للرفع والظهور لكل الناس!");
+    }
+
+    function copyShareableConfigLink() {
+      try {
+        const shareObj = JSON.parse(JSON.stringify(appConfig));
+        if (shareObj.profile.avatarUrl.startsWith("data:")) {
+          delete shareObj.profile.avatarUrl;
+        }
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareObj))));
+        const baseUrl = window.location.origin + window.location.pathname;
+        const fullUrl = `${baseUrl}?c=${encoded}`;
+
+        const helper = document.getElementById("clipboard-helper");
+        helper.value = fullUrl;
+        helper.select();
+        document.execCommand("copy");
+        showToast("تم نسخ الرابط المخصص بالألوان والإعدادات!");
+      } catch (err) {
+        showToast("تعذر نسخ الرابط، استخدم تصدير ملف index.html");
+      }
+    }
+
+    function resetAllToDefault() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(VISITOR_THEME_KEY);
+      appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      populateAdminInputs();
+      applyConfigToDOM();
+      showToast("تمت استعادة الإعدادات الافتراضية");
+    }
+
+    /**
+     * Toast Feedback Helper
+     */
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      box.classList.remove("opacity-0", "-translate-y-4");
+      box.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove("opacity-100", "translate-y-0");
+        box.classList.add("opacity-0", "-translate-y-4");
+      }, 3200);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
